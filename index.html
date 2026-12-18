@@ -1,372 +1,191 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal student portfolio">
-  <title>Alex Morgan | Portfolio</title>
-
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="A personal portfolio showcasing creativity, projects and learning.">
+  <title>Alex Morgan — Creative Student Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #090b10;
-      --surface: #11151d;
-      --text: #f4f5f7;
-      --muted: #9299a8;
-      --accent: #9b8cff;
-      --border: rgba(255,255,255,.09);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.7;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(9,11,16,.88);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a:hover { color: white; }
-
-    .hero {
-      min-height: 590px;
-      display: flex;
-      align-items: center;
-      padding: 90px 0;
-      background:
-        radial-gradient(ellipse at 80% 30%, rgba(155,140,255,.13), transparent 45%);
-    }
-
-    .tag {
-      display: inline-block;
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 30px;
-      color: #c4baff;
-      font-size: 13px;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(45px, 7vw, 76px);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      max-width: 760px;
-    }
-
-    h1 span { color: var(--accent); }
-
-    .hero p {
-      max-width: 570px;
-      color: var(--muted);
-      margin: 24px 0 32px;
-      font-size: 17px;
-    }
-
-    .buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-
-    .btn {
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-block;
-      transition: .2s;
-    }
-
-    .primary { background: var(--accent); color: #10101a; }
-    .secondary { border: 1px solid var(--border); }
-    .btn:hover { transform: translateY(-3px); }
-
-    section { padding: 85px 0; }
-
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 34px;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 35px;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 27px;
-    }
-
-    .card h3 { margin-bottom: 12px; font-size: 19px; }
-    .card p { color: var(--muted); font-size: 15px; }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .skill {
-      padding: 10px 17px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: #d5d1ff;
-      font-size: 14px;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .project-number {
-      color: var(--accent);
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .project-link {
-      display: inline-block;
-      margin-top: 18px;
-      color: #c4baff;
-      font-size: 14px;
-    }
-
-    .contact-box {
-      text-align: center;
-      background: linear-gradient(135deg, #17152a, #11151d);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 55px 25px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      margin: 12px 0 25px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media(max-width: 650px) {
-      .nav-links { gap: 12px; font-size: 12px; }
-      .about-grid, .projects { grid-template-columns: 1fr; }
-      .hero { min-height: 510px; }
-      h1 { letter-spacing: -2px; }
-      section { padding: 65px 0; }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
+    :root{--bg:#08090d;--panel:#11131b;--panel2:#151824;--ink:#f5f5f7;--muted:#989baa;--line:rgba(255,255,255,.10);--violet:#a78bfa;--cyan:#78e5e0;--max:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 8%,rgba(125,95,255,.13),transparent 34%),radial-gradient(ellipse at 8% 45%,rgba(67,190,190,.07),transparent 32%)}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{display:block;max-width:100%}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .noise{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+    .progress{height:2px;position:fixed;top:0;left:0;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));z-index:60}
+    .site-header{position:fixed;top:0;left:0;width:100%;z-index:50;border-bottom:1px solid transparent;transition:.35s ease}
+    .site-header.scrolled{background:rgba(8,9,13,.78);backdrop-filter:blur(18px);border-color:var(--line)}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:800 22px Manrope,sans-serif;letter-spacing:-1.2px}.brand span{color:var(--violet)}
+    .nav-links{display:flex;align-items:center;gap:32px;list-style:none;color:#b7b8c4;font-size:13px}
+    .nav-links a{transition:color .2s}.nav-links a:hover{color:white}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:12px 19px;font-size:13px;font-weight:700;transition:transform .25s,border-color .25s,background .25s}
+    .nav-cta:hover,.button:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.7)}
+    .button.primary{background:var(--ink);color:#101116;border-color:var(--ink)}
+    .button.primary:hover{background:#dcd4ff;border-color:#dcd4ff}
+    .button.ghost{background:rgba(255,255,255,.035)}
+    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:50%;width:42px;height:42px;font-size:20px}
+    .hero{min-height:790px;display:flex;align-items:center;padding:150px 0 100px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#c6b8ff;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:26px}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--violet)}
+    h1,h2,h3{font-family:Manrope,sans-serif}
+    h1{font-size:clamp(54px,7.2vw,94px);line-height:.99;letter-spacing:-6px;font-weight:700;max-width:700px}
+    .gradient-text{background:linear-gradient(100deg,#c5b5ff 8%,#8ce6e0 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{font-size:16px;color:var(--muted);max-width:510px;margin:27px 0 32px;line-height:1.85}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-meta{display:flex;gap:25px;margin-top:45px;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+    .hero-meta strong{display:block;color:white;font:700 17px Manrope,sans-serif;letter-spacing:0;margin-bottom:3px}
+    .visual{min-height:510px;position:relative;display:grid;place-items:center}
+    .orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(167,139,250,.18);border-radius:50%;animation:spin 28s linear infinite}
+    .orbit:before,.orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}
+    .orbit:before{top:48px;left:58px}.orbit:after{right:18px;bottom:100px;background:var(--violet);box-shadow:0 0 20px var(--violet)}
+    .portrait-frame{width:min(340px,75vw);height:430px;border-radius:180px 180px 28px 28px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,#24213c,#111923);box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 90px rgba(141,118,255,.12);transform:rotate(2deg)}
+    .portrait-frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.78);opacity:.88}
+    .portrait-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,9,13,.72))}
+    .float-card{position:absolute;z-index:3;background:rgba(19,22,32,.82);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:15px;padding:13px 16px;box-shadow:0 18px 45px rgba(0,0,0,.25);animation:float 5s ease-in-out infinite}
+    .float-card small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+    .float-card strong{font:700 14px Manrope,sans-serif}
+    .float-one{top:75px;left:-5px}.float-two{right:-8px;bottom:90px;animation-delay:-2.2s}
+    .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7be0bd;margin-right:7px;box-shadow:0 0 12px #7be0bd}
+    .scroll-note{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:2px;color:#747786;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+    .scroll-note:after{content:"";height:30px;width:1px;background:linear-gradient(var(--violet),transparent);position:absolute;top:22px;left:50%}
+    section{padding:115px 0;position:relative}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:45px}
+    .kicker{color:var(--violet);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:13px}
+    .section-title{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-2.7px}
+    .section-intro{max-width:390px;color:var(--muted);font-size:14px}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+    .glass{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:22px}
+    .about-main{padding:38px;min-height:280px;position:relative;overflow:hidden}
+    .about-main:after{content:"✳";position:absolute;right:20px;bottom:-65px;font-size:230px;line-height:1;color:rgba(167,139,250,.07);transform:rotate(-15deg)}
+    .about-main h3{font-size:24px;letter-spacing:-.8px;margin-bottom:15px}
+    .about-main p{max-width:580px;color:var(--muted);font-size:14px;line-height:1.9;position:relative;z-index:1}
+    .about-side{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .stat{padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px}
+    .stat strong{font:700 34px Manrope,sans-serif;letter-spacing:-2px}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .skill{padding:22px 20px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s,background .3s}
+    .skill:hover{transform:translateY(-7px);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.06)}
+    .skill-icon{font-size:22px;color:var(--cyan)}.skill h3{font-size:15px}.skill p{font-size:11px;color:var(--muted)}
+    .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .project{padding:13px;overflow:hidden;transition:transform .35s,border-color .35s;transform-style:preserve-3d}
+    .project:hover{border-color:rgba(167,139,250,.45)}
+    .project-art{height:245px;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(167,139,250,.32),transparent 45%),linear-gradient(135deg,#1d2030,#10131b)}
+    .project-art.alt{background:radial-gradient(circle at 65% 40%,rgba(120,229,224,.22),transparent 45%),linear-gradient(135deg,#17262a,#10131b)}
+    .art-window{width:70%;height:72%;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(8,9,13,.62);box-shadow:0 20px 50px rgba(0,0,0,.3);padding:15px;transform:rotate(-5deg);transition:transform .5s}
+    .project:hover .art-window{transform:rotate(0) scale(1.04)}
+    .window-dots{display:flex;gap:5px;margin-bottom:18px}.window-dots i{width:5px;height:5px;border-radius:50%;background:#a78bfa}
+    .art-lines{height:7px;width:65%;border-radius:8px;background:rgba(255,255,255,.72);margin:10px 0}.art-lines.short{width:38%;background:rgba(120,229,224,.75)}
+    .art-blocks{display:flex;gap:8px;margin-top:18px}.art-blocks i{height:55px;flex:1;border-radius:6px;background:rgba(167,139,250,.23);border:1px solid rgba(167,139,250,.22)}.art-blocks i:nth-child(2){background:rgba(120,229,224,.16)}
+    .project-info{padding:22px 13px 15px}.project-top{display:flex;justify-content:space-between;align-items:center;color:var(--violet);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+    .project-info h3{font-size:22px;letter-spacing:-.8px;margin:12px 0 8px}.project-info p{font-size:13px;color:var(--muted);max-width:470px}
+    .project-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.project-tags span{font-size:10px;color:#c5c6d1;border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+    .timeline{border-top:1px solid var(--line)}
+    .timeline-row{display:grid;grid-template-columns:160px 1fr auto;gap:25px;padding:27px 0;border-bottom:1px solid var(--line);align-items:start}
+    .timeline-date{font-size:11px;color:var(--violet);letter-spacing:1px;text-transform:uppercase;padding-top:5px}
+    .timeline-row h3{font-size:18px;margin-bottom:6px}.timeline-row p{color:var(--muted);font-size:13px}.timeline-label{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 10px}
+    .contact-panel{padding:65px 7%;border-radius:26px;border:1px solid rgba(167,139,250,.2);background:radial-gradient(ellipse at 90% 0%,rgba(167,139,250,.18),transparent 40%),linear-gradient(135deg,#171625,#10131a);position:relative;overflow:hidden}
+    .contact-panel h2{font-size:clamp(40px,6vw,68px);letter-spacing:-3.5px;line-height:1.05;max-width:700px}
+    .contact-panel p{color:var(--muted);font-size:14px;margin:20px 0 28px;max-width:500px}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.22s}.delay-3{transition-delay:.32s}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(1deg)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .hero .eyebrow,.hero h1,.hero-copy,.hero-actions,.hero-meta{animation:rise .8s both}
+    .hero h1{animation-delay:.1s}.hero-copy{animation-delay:.2s}.hero-actions{animation-delay:.3s}.hero-meta{animation-delay:.4s}
+    .spotlight{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(167,139,250,.075),transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+    @media(hover:hover) and (pointer:fine){body:hover .spotlight{opacity:1}}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:25px}.hero{padding-top:140px}.visual{min-height:470px}.hero-copy{max-width:620px}.about-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.orbit{width:340px;height:340px}}
+    @media(max-width:620px){.wrap{width:min(100% - 34px,var(--max))}nav{height:70px}.menu-toggle{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:69px;left:0;width:100%;padding:20px 24px 25px;background:rgba(8,9,13,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}.nav-links.open{display:flex}.hero{min-height:auto;padding:125px 0 85px}.hero-grid{gap:0}h1{font-size:clamp(49px,14vw,72px);letter-spacing:-3.8px}.hero-copy{font-size:14px}.hero-meta{gap:17px;margin-top:34px}.visual{min-height:420px;margin-top:18px}.portrait-frame{height:365px;width:275px}.orbit{width:310px;height:310px}.float-one{left:0;top:55px}.float-two{right:0;bottom:65px}section{padding:78px 0}.section-title{font-size:39px}.about-main{padding:27px}.about-side{gap:10px}.stat{padding:19px;min-height:115px}.stat strong{font-size:29px}.skills-grid{gap:9px}.skill{min-height:130px;padding:17px}.projects-grid{grid-template-columns:1fr}.project-art{height:220px}.timeline-row{grid-template-columns:1fr auto;gap:8px}.timeline-date{grid-column:1/-1}.timeline-row>div:nth-child(2){grid-column:1}.timeline-label{grid-column:2;grid-row:2}.contact-panel{padding:42px 25px}.contact-panel h2{letter-spacing:-2px}.footer-inner{align-items:flex-start;flex-direction:column}.scroll-note{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.spotlight{display:none}}
   </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#">ALEX<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="container reveal">
-      <span class="tag">✦ Student Portfolio · 2026</span>
-      <h1>Hi, I'm Alex.<br>I love to <span>learn & create.</span></h1>
-      <p>
-        I'm a curious student passionate about technology,
-        creativity and discovering new ideas. Welcome to my
-        personal portfolio.
-      </p>
-      <div class="buttons">
-        <a href="#projects" class="btn primary">Explore my work ↗</a>
-        <a href="#contact" class="btn secondary">Contact me</a>
+  <div class="noise"></div><div class="progress" id="progress"></div><div class="spotlight" id="spotlight"></div>
+  <header class="site-header" id="header"><div class="wrap"><nav>
+    <a class="brand" href="#home">ALEX<span>.</span></a>
+    <ul class="nav-links" id="navLinks"><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </nav></div></header>
+  <main id="home">
+    <section class="hero"><div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Student · Creator · Curious mind</div>
+        <h1>Ideas into<br><span class="gradient-text">something real.</span></h1>
+        <p class="hero-copy">Hey, I'm Alex — a student who loves exploring technology, solving problems and turning creative thoughts into meaningful projects. This is where my journey takes shape.</p>
+        <div class="hero-actions"><a class="button primary" href="#work">Explore my work <span>↗</span></a><a class="button ghost" href="#about">A little about me <span>↓</span></a></div>
+        <div class="hero-meta"><div><strong>01+</strong>Years learning</div><div><strong>05</strong>Skills in progress</div><div><strong>02</strong>Featured projects</div></div>
       </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container reveal">
-      <h2 class="section-title">About Me.</h2>
-      <p class="section-subtitle">A little introduction about myself.</p>
-
-      <div class="about-grid">
-        <div class="card">
-          <h3>Who am I?</h3>
-          <p>
-            I'm Alex Morgan, a student who enjoys learning,
-            exploring technology and working on creative projects.
-            I believe every new experience is an opportunity to grow.
-          </p>
-        </div>
-        <div class="card">
-          <h3>My Education</h3>
-          <p>
-            School: Your School Name<br>
-            Class: 10th Grade<br>
-            Location: Your City, India<br>
-            Graduation: 2027
-          </p>
-        </div>
+      <div class="visual">
+        <div class="orbit"></div>
+        <div class="portrait-frame"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85" alt="Portrait placeholder for Alex Morgan"></div>
+        <div class="float-card float-one"><small>Currently exploring</small><strong>Creative technology</strong></div>
+        <div class="float-card float-two"><small><i class="status-dot"></i>Always learning</small><strong>One idea at a time.</strong></div>
       </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="container reveal">
-      <h2 class="section-title">My Skills.</h2>
-      <p class="section-subtitle">Things I enjoy learning and practising.</p>
-
-      <div class="skills">
-        <span class="skill">HTML</span>
-        <span class="skill">CSS</span>
-        <span class="skill">Communication</span>
-        <span class="skill">Creativity</span>
-        <span class="skill">Problem Solving</span>
-        <span class="skill">Teamwork</span>
+    </div><div class="scroll-note">Scroll to explore</div></section>
+    <section id="about"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">01 / The person behind the work</div><h2 class="section-title">Curiosity is my<br>starting point.</h2></div><p class="section-intro">I believe the best way to learn is to stay curious, experiment often and make things that solve real problems.</p></div>
+      <div class="about-grid"><article class="glass about-main reveal"><h3>A little about me.</h3><p>I'm Alex Morgan, a student interested in technology, design and creative problem-solving. I enjoy learning how things work, trying new ideas and building projects that help me grow. I'm at the beginning of my journey, and that's what makes it exciting.</p></article>
+        <div class="about-side"><div class="glass stat reveal delay-1"><strong>10th</strong><span>Current grade</span></div><div class="glass stat reveal delay-2"><strong>2027</strong><span>Expected graduation</span></div><div class="glass stat reveal delay-1"><strong>India</strong><span>Based in</span></div><div class="glass stat reveal delay-2"><strong>∞</strong><span>Ideas to explore</span></div></div>
       </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container reveal">
-      <h2 class="section-title">Selected Projects.</h2>
-      <p class="section-subtitle">A few things I've worked on.</p>
-
-      <div class="projects">
-        <div class="card">
-          <div class="project-number">PROJECT 01</div>
-          <h3>My First Website</h3>
-          <p>A personal website built to explore web design and development.</p>
-          <a class="project-link" href="#contact">Learn more ↗</a>
-        </div>
-
-        <div class="card">
-          <div class="project-number">PROJECT 02</div>
-          <h3>Creative Ideas</h3>
-          <p>A collection of ideas and experiments developed during my learning journey.</p>
-          <a class="project-link" href="#contact">Learn more ↗</a>
-        </div>
+    </div></section>
+    <section id="skills"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">02 / What I'm learning</div><h2 class="section-title">Tools & interests.</h2></div><p class="section-intro">A growing collection of skills I'm practising and developing with every new project.</p></div>
+      <div class="skills-grid">
+        <article class="glass skill reveal"><span class="skill-icon">⌘</span><div><h3>Web Design</h3><p>Layouts, structure & visual detail</p></div></article>
+        <article class="glass skill reveal delay-1"><span class="skill-icon">✳</span><div><h3>Creativity</h3><p>Fresh ideas & experimentation</p></div></article>
+        <article class="glass skill reveal delay-2"><span class="skill-icon">↗</span><div><h3>Communication</h3><p>Sharing ideas with clarity</p></div></article>
+        <article class="glass skill reveal delay-3"><span class="skill-icon">◎</span><div><h3>Problem Solving</h3><p>Thinking through challenges</p></div></article>
       </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container reveal">
-      <div class="contact-box">
-        <h2 class="section-title">Let's Connect.</h2>
-        <p>Have an interesting opportunity or idea? Feel free to reach out.</p>
-        <a href="mailto:student@example.com" class="btn primary">Email Me ↗</a>
+    </div></section>
+    <section id="work"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">03 / Selected work</div><h2 class="section-title">Ideas made tangible.</h2></div><p class="section-intro">A few experiments and projects from my learning journey. Every project starts with a question.</p></div>
+      <div class="projects-grid">
+        <article class="glass project reveal"><div class="project-art"><div class="art-window"><div class="window-dots"><i></i><i></i><i></i></div><div class="art-lines short"></div><div class="art-lines"></div><div class="art-lines" style="width:48%"></div><div class="art-blocks"><i></i><i></i><i></i></div></div></div><div class="project-info"><div class="project-top"><span>Project 01 · Web</span><span>↗</span></div><h3>My First Website</h3><p>A first step into web design — exploring how thoughtful layouts and simple interactions can create a useful online experience.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>Design</span></div></div></article>
+        <article class="glass project reveal delay-1"><div class="project-art alt"><div class="art-window"><div class="window-dots"><i></i><i></i><i></i></div><div class="art-lines short"></div><div class="art-blocks"><i></i><i></i><i></i></div><div class="art-lines" style="width:82%;margin-top:18px"></div><div class="art-lines" style="width:55%"></div></div></div><div class="project-info"><div class="project-top"><span>Project 02 · Ideas</span><span>↗</span></div><h3>Creative Experiments</h3><p>A collection of small concepts, visual experiments and early ideas developed through curiosity and hands-on learning.</p><div class="project-tags"><span>Research</span><span>Creativity</span><span>Learning</span></div></div></article>
       </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container">
-    © 2026 Alex Morgan. Built with curiosity and creativity.
-  </div>
-</footer>
-
-<script>
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.reveal').forEach(element => {
-    observer.observe(element);
-  });
-</script>
-
+    </div></section>
+    <section id="journey"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">04 / The journey so far</div><h2 class="section-title">Always in progress.</h2></div><p class="section-intro">Not a list of achievements — just a snapshot of what I'm exploring and where I'm heading.</p></div>
+      <div class="timeline">
+        <div class="timeline-row reveal"><div class="timeline-date">2026 — Now</div><div><h3>Building & experimenting</h3><p>Learning by making small projects, testing ideas and improving with every attempt.</p></div><span class="timeline-label">In progress</span></div>
+        <div class="timeline-row reveal"><div class="timeline-date">The next step</div><div><h3>Exploring new possibilities</h3><p>Going deeper into design, technology and the skills needed to bring bigger ideas to life.</p></div><span class="timeline-label">Coming up</span></div>
+      </div>
+    </div></section>
+    <section id="contact"><div class="wrap"><div class="contact-panel reveal">
+      <div class="kicker">05 / Get in touch</div><h2>Have an idea?<br><span class="gradient-text">Let's connect.</span></h2><p>I'm always happy to meet curious people, exchange ideas and learn about interesting opportunities.</p><a class="button primary" href="mailto:student@example.com">Send me an email <span>↗</span></a>
+    </div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#home">ALEX<span>.</span></a><span>© 2026 Alex Morgan. Made with curiosity.</span><a href="#home">Back to top ↑</a></div></footer>
+  <script>
+    const header=document.getElementById('header');
+    const progress=document.getElementById('progress');
+    const menu=document.getElementById('menuToggle');
+    const links=document.getElementById('navLinks');
+    const spotlight=document.getElementById('spotlight');
+    const updateScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';header.classList.toggle('scrolled',scrollY>24)};
+    addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+    menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.13,rootMargin:'0px 0px -35px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('pointermove',e=>{spotlight.style.left=e.clientX+'px';spotlight.style.top=e.clientY+'px'},{passive:true});
+      document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)'});card.addEventListener('pointerleave',()=>card.style.transform='')});
+    }
+  </script>
 </body>
 </html>
