@@ -375,13 +375,28 @@ footer {
   <span>© 2026</span>
 </footer>
 
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script type="module">
-import * as THREE from "https://esm.sh/three@0.170.0";
-import { RoomEnvironment } from "https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js";
-import { gsap } from "https://esm.sh/gsap@3.12.5";
-import { ScrollTrigger } from "https://esm.sh/gsap@3.12.5/ScrollTrigger";
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
+const gsap = window.gsap;
+const ScrollTrigger = window.ScrollTrigger;
+if (!gsap || !ScrollTrigger) {
+  throw new Error("GSAP or ScrollTrigger did not load.");
+}
 gsap.registerPlugin(ScrollTrigger);
+
+try {
 
 const canvas = document.querySelector("#scene");
 const scene = new THREE.Scene();
@@ -390,7 +405,7 @@ scene.background = null;
 const camera = new THREE.PerspectiveCamera(
   38, window.innerWidth/window.innerHeight, .1, 100
 );
-camera.position.set(0,0,15);
+camera.position.set(0,0,13.5);
 
 const renderer = new THREE.WebGLRenderer({
   canvas, antialias:true, alpha:true, powerPreference:"high-performance"
@@ -447,10 +462,12 @@ const innerGlow = new THREE.MeshBasicMaterial({
   color:0x9ceeff,wireframe:true,transparent:true,opacity:.28
 });
 
-function group(name,x=3.5) {
+function group(name,x=3.2) {
   const g = new THREE.Group();
   g.name=name;
-  g.position.set(x,-12,0);
+  // Keep the sculptures beside the content on desktop and in-frame on phones.
+  const responsiveX = window.innerWidth < 700 ? Math.min(x,1.45) : x;
+  g.position.set(responsiveX,-10,-1);
   g.scale.setScalar(.001);
   scene.add(g);
   return g;
@@ -535,48 +552,48 @@ const groups=[hero,about,work,skills,contact];
 const sections=[...document.querySelectorAll("[data-scene]")];
 
 function setupEntrance(object,element,index) {
-  const start={x:object.position.x,y:-12,z:-1,scale:.001,rx:-1.2,ry:1.8,rz:-.8};
-  const end={x:object.position.x,y:0,z:0,scale:1,rx:0,ry:0,rz:0};
+  const baseX = object.position.x;
+  const mobileScale = window.innerWidth < 700 ? .82 : 1;
 
-  gsap.set(object,start);
+  // One timeline owns each sculpture: rise in, approach, settle, then leave upward.
+  gsap.set(object,{
+    x:baseX,y:-10,z:-2,scale:.06,
+    rotation:{x:-1.1,y:1.4,z:-.8}
+  });
 
   const tl=gsap.timeline({
     scrollTrigger:{
       trigger:element,
-      start:"top bottom",
-      end:"bottom top",
-      scrub:1.1,
+      start:"top 92%",
+      end:"bottom 8%",
+      scrub:.9,
       invalidateOnRefresh:true
     }
   });
 
-  // Object rises dramatically into view.
   tl.to(object,{
-    y:0,z:0,scale:1,
-    rotation:{x:1.2,y:1.5,z:.7},
-    duration:.36,ease:"power2.out"
+    x:baseX,y:0,z:0,scale:1.04*mobileScale,
+    rotation:{x:.35,y:.9,z:.18},
+    duration:.42,ease:"power2.out"
   },0);
 
-  // Object grows closer to the viewer and turns.
   tl.to(object,{
-    scale:1.22,
-    rotation:{x:2.2,y:3.5,z:1.5},
-    duration:.28,ease:"none"
-  },.36);
+    scale:1.2*mobileScale,
+    rotation:{x:.9,y:2,z:.6},
+    duration:.18,ease:"none"
+  },.42);
 
-  // Object settles beside the content.
   tl.to(object,{
-    scale:1,
-    rotation:{x:0,y:Math.PI*2,z:0},
-    duration:.16,ease:"power1.out"
-  },.64);
+    scale:1.02*mobileScale,
+    rotation:{x:.2,y:Math.PI*2,z:.08},
+    duration:.15,ease:"power1.out"
+  },.60);
 
-  // Give the object a clear moment on screen before it exits.
   tl.to(object,{
-    y:12,z:-2,scale:.08,
-    rotation:{x:3.5,y:5,z:3},
+    y:11,z:-2,scale:.06,
+    rotation:{x:2,y:4,z:2},
     duration:.35,ease:"power2.in"
-  },.81);
+  },.65);
 
   return tl;
 }
@@ -641,17 +658,28 @@ function animate(){
 }
 animate();
 
-// Reveal text when it enters the viewport.
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("visible");
-    }
-  });
-},{threshold:.12});
+// Reveal text progressively, but never leave content hidden if an observer is unavailable.
+const revealElements=[...document.querySelectorAll(".reveal")];
+if ("IntersectionObserver" in window) {
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.08,rootMargin:"0px 0px -5% 0px"});
 
-document.body.classList.add("js-ready");
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+  revealElements.forEach(el=>observer.observe(el));
+  document.body.classList.add("js-ready");
+
+  // Safety net for browsers/extensions that prevent observer callbacks.
+  window.setTimeout(()=>{
+    revealElements.forEach(el=>el.classList.add("visible"));
+  },2600);
+} else {
+  revealElements.forEach(el=>el.classList.add("visible"));
+}
 
 // Resize handling.
 window.addEventListener("resize",()=>{
@@ -664,6 +692,15 @@ window.addEventListener("resize",()=>{
 
 // Refresh after fonts and layout settle.
 window.addEventListener("load",()=>ScrollTrigger.refresh());
+
+} catch(error) {
+  // Progressive enhancement: readable content remains available if WebGL/CDNs fail.
+  console.error("3D portfolio scene could not start:",error);
+  document.body.classList.remove("js-ready");
+  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+  const failedCanvas=document.getElementById("scene");
+  if (failedCanvas) failedCanvas.style.display="none";
+}
 </script>
 </body>
 </html>
