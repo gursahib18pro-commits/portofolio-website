@@ -104,9 +104,16 @@ h1 {
   font-size:clamp(76px,13.5vw,190px);
   line-height:.79;
   letter-spacing:-.105em;
-  font-weight:600;
-  text-shadow:0 0 calc(var(--lamp-glow,0) * 34px) rgba(235,245,255,.55),
-              0 0 calc(var(--lamp-glow,0) * 70px) rgba(190,210,235,.22);
+  font-weight:700;
+  color:#e8e9eb;
+  transform:perspective(900px) rotateY(-5deg);
+  transform-origin:left center;
+  text-shadow:
+    0 1px 0 #aeb2b8, 0 2px 0 #777d84, 0 3px 0 #555b62,
+    0 5px 0 #343940, 0 8px 18px rgba(0,0,0,.65),
+    0 0 calc(var(--lamp-glow,0) * 34px) rgba(245,248,255,.9),
+    0 0 calc(var(--lamp-glow,0) * 82px) rgba(195,215,245,.5);
+  transition:text-shadow .25s ease;
 }
 h1 .outline {
   color:transparent;
