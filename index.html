@@ -687,69 +687,100 @@ footer {
     }
 
     function addCamera(parent) {
-      const camera = new THREE.Group();
-      parent.add(camera);
-      addMesh(new THREE.BoxGeometry(2.45,1.65,1.15), graphite, camera, [0,0,0], [0,0,0], 1);
-      addMesh(new THREE.BoxGeometry(2.18,1.38,0.12), porcelain, camera, [0,0,0.62], [0,0,0], 1);
-      addMesh(new THREE.CylinderGeometry(0.68,0.68,0.48,48), shadowWhite, camera, [0,0,0.82], [Math.PI/2,0,0], 1);
-      addMesh(new THREE.CylinderGeometry(0.49,0.49,0.5,48), brightWhite, camera, [0,0,1.08], [Math.PI/2,0,0], 1);
-      addMesh(new THREE.CylinderGeometry(0.34,0.34,0.52,48), graphite, camera, [0,0,1.34], [Math.PI/2,0,0], 1);
-      addMesh(new THREE.CircleGeometry(0.25,48), softGlow, camera, [0,0,1.61], [0,0,0], 1);
-      addMesh(new THREE.BoxGeometry(0.7,0.22,0.2), brightWhite, camera, [0,0.98,0.15], [0,0,0], 1);
-      addMesh(new THREE.BoxGeometry(0.42,0.18,0.16), shadowWhite, camera, [0.78,0.82,0.1], [0,0,0], 1);
+      const camera = new THREE.Group(); parent.add(camera);
+      // Detailed mirrorless camera: sculpted body, grip, controls and multi-ring lens.
+      addMesh(new THREE.BoxGeometry(2.55,1.72,1.12), graphite,camera,[0,0,0],[0,0,0],1);
+      addMesh(new THREE.BoxGeometry(2.28,1.42,0.12),porcelain,camera,[0,0,0.59],[0,0,0],1);
+      addMesh(new THREE.BoxGeometry(.92,.35,.82),shadowWhite,camera,[-.28,1,-.02],[0,0,0],1);
+      addMesh(new THREE.BoxGeometry(.58,.18,.24),brightWhite,camera,[-.28,1.23,.08],[0,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.73,.73,.38,64),shadowWhite,camera,[0,0,.78],[Math.PI/2,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.64,.64,.32,64),brightWhite,camera,[0,0,1.02],[Math.PI/2,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.55,.55,.32,64),graphite,camera,[0,0,1.25],[Math.PI/2,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.43,.43,.25,64),shadowWhite,camera,[0,0,1.48],[Math.PI/2,0,0],1);
+      addMesh(new THREE.CircleGeometry(.36,64),softGlow,camera,[0,0,1.615],[0,0,0],1);
+      addMesh(new THREE.CircleGeometry(.22,48),graphite,camera,[0,0,1.62],[0,0,0],1);
+      for(let i=0;i<3;i++) addRing(camera,.69-i*.12,.025,[0,0,.98+i*.2],[Math.PI/2,0,0],porcelain);
+      addMesh(new THREE.BoxGeometry(.48,1.42,.98),shadowWhite,camera,[1.02,-.02,-.02],[0,0,0],1);
+      for(let row=0;row<5;row++) for(let col=0;col<2;col++) addMesh(new THREE.BoxGeometry(.035,.16,.035),graphite,camera,[.86+col*.12,-.53+row*.22,.49],[0,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.2,.2,.13,32),porcelain,camera,[.82,.93,-.05],[0,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.13,.13,.1,32),graphite,camera,[-.95,.92,-.12],[0,0,0],1);
+      addMesh(new THREE.BoxGeometry(.42,.24,.22),graphite,camera,[-.28,1.43,-.02],[0,0,0],1);
+      for(let i=0;i<3;i++) addMesh(new THREE.CylinderGeometry(.065,.065,.08,20),porcelain,camera,[-.88+i*.2,-.45,.57],[Math.PI/2,0,0],1);
+      addMesh(new THREE.CircleGeometry(.07,24),softGlow,camera,[.88,.56,.58],[0,0,0],1);
       return camera;
     }
 
     function addSatellite(parent) {
-      const satellite = new THREE.Group();
-      parent.add(satellite);
-      addMesh(new THREE.BoxGeometry(1.25,1.05,1.05), porcelain, satellite, [0,0,0], [0.2,0.35,0.1], 1);
-      addMesh(new THREE.CylinderGeometry(0.32,0.32,0.12,32), shadowWhite, satellite, [0,0,0.58], [Math.PI/2,0,0], 1);
-      for (const side of [-1,1]) {
-        const panel = new THREE.Mesh(new THREE.BoxGeometry(1.75,0.09,1.0), brightWhite);
-        panel.position.set(side*1.52,0,0);
-        satellite.add(panel);
-        for(let j=0;j<5;j++) addMesh(new THREE.BoxGeometry(0.018,0.095,0.98), shadowWhite, satellite, [side*(0.85+j*0.33),0.055,0], [0,0,0], 1);
-        addMesh(new THREE.CylinderGeometry(0.035,0.035,0.65,12), shadowWhite, satellite, [side*2.45,0,0], [0,0,Math.PI/2], 1);
+      const satellite = new THREE.Group(); parent.add(satellite);
+      // Instrument bus, solar-cell arrays, high-gain dish and antenna boom.
+      addMesh(new THREE.BoxGeometry(1.25,1.12,1.12),graphite,satellite,[0,0,0],[.2,.35,.1],1);
+      addMesh(new THREE.BoxGeometry(1.12,.98,.98),porcelain,satellite,[0,0,.08],[.2,.35,.1],1);
+      addMesh(new THREE.CylinderGeometry(.38,.38,.16,40),shadowWhite,satellite,[0,0,.65],[Math.PI/2,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.22,.22,.18,32),brightWhite,satellite,[0,0,.78],[Math.PI/2,0,0],1);
+      for(const side of [-1,1]){
+        addMesh(new THREE.BoxGeometry(1.95,.12,1.42),graphite,satellite,[side*1.68,0,0],[0,0,0],1);
+        addMesh(new THREE.BoxGeometry(1.82,.07,1.28),brightWhite,satellite,[side*1.68,.075,0],[0,0,0],1);
+        for(let col=0;col<6;col++) for(let row=0;row<4;row++)
+          addMesh(new THREE.BoxGeometry(.275,.018,.285),shadowWhite,satellite,[side*(.93+col*.30),.12,-.47+row*.31],[0,0,0],1);
+        addMesh(new THREE.CylinderGeometry(.09,.09,.5,20),porcelain,satellite,[side*.72,0,0],[0,0,Math.PI/2],1);
+        addMesh(new THREE.CylinderGeometry(.055,.055,.45,16),shadowWhite,satellite,[side*2.75,0,0],[0,0,Math.PI/2],1);
       }
-      addMesh(new THREE.CylinderGeometry(0.06,0.06,1.1,16), shadowWhite, satellite, [0,-0.95,0], [0,0,0], 1);
+      addMesh(new THREE.SphereGeometry(.76,48,32,0,Math.PI*2,0,Math.PI/2),brightWhite,satellite,[0,-.98,.3],[Math.PI/2,0,0],1);
+      addRing(satellite,.75,.045,[0,-.98,.3],[Math.PI/2,0,0],shadowWhite);
+      addMesh(new THREE.CylinderGeometry(.035,.035,.82,12),shadowWhite,satellite,[0,-.5,.3],[0,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.035,.035,1.35,16),shadowWhite,satellite,[0,1.12,0],[0,0,0],1);
+      addMesh(new THREE.SphereGeometry(.2,24,20),brightWhite,satellite,[0,1.86,0],[0,0,0],1);
+      for(let i=0;i<4;i++) addMesh(new THREE.BoxGeometry(.1,.1,.1),shadowWhite,satellite,[-.42+i*.28,.57,.57],[0,0,0],1);
       return satellite;
     }
 
     function addAirplane(parent) {
-      const plane = new THREE.Group();
-      parent.add(plane);
-      addMesh(new THREE.CylinderGeometry(0.22,0.28,4.3,32), porcelain, plane, [0,0,0], [Math.PI/2,0,0], 1);
-      addMesh(new THREE.ConeGeometry(0.22,0.75,32), brightWhite, plane, [0,0,2.5], [Math.PI/2,0,0], 1);
-      addMesh(new THREE.BoxGeometry(3.7,0.12,1.05), brightWhite, plane, [0,0.1,0.25], [0,0,0], 1);
-      addMesh(new THREE.BoxGeometry(1.55,0.1,0.62), porcelain, plane, [0,0.12,-1.75], [0,0,0], 1);
-      addMesh(new THREE.BoxGeometry(0.12,1.0,0.72), brightWhite, plane, [0,0.5,-1.8], [0,0,0], 1);
-      for(const side of [-1,1]) addMesh(new THREE.CylinderGeometry(0.17,0.17,0.72,24), shadowWhite, plane, [side*0.48,-0.35,-0.45], [0,0,Math.PI/2], 1);
+      const plane = new THREE.Group(); parent.add(plane);
+      // Detailed passenger jet with swept wings, twin turbofans and cockpit windows.
+      addMesh(new THREE.CylinderGeometry(.23,.3,4.9,48),porcelain,plane,[0,0,0],[Math.PI/2,0,0],1);
+      addMesh(new THREE.ConeGeometry(.23,.95,48),brightWhite,plane,[0,0,2.87],[Math.PI/2,0,0],1);
+      addMesh(new THREE.ConeGeometry(.3,.62,48),shadowWhite,plane,[0,0,-2.73],[-Math.PI/2,0,0],1);
+      addMesh(new THREE.BoxGeometry(4.65,.14,1.35),brightWhite,plane,[0,-.03,.05],[0,0,.12],1);
+      addMesh(new THREE.BoxGeometry(1.72,.12,.7),porcelain,plane,[0,.02,-2.03],[0,0,.08],1);
+      addMesh(new THREE.BoxGeometry(.14,.92,.88),brightWhite,plane,[0,.42,-2.14],[0,0,0],1);
+      for(const side of [-1,1]){
+        addMesh(new THREE.CylinderGeometry(.27,.32,.92,40),shadowWhite,plane,[side*1.08,-.34,-.35],[Math.PI/2,0,0],1);
+        addMesh(new THREE.CylinderGeometry(.235,.235,.035,40),graphite,plane,[side*1.08,-.34,.13],[Math.PI/2,0,0],1);
+        addRing(plane,.25,.035,[side*1.08,-.34,.15],[Math.PI/2,0,0],porcelain);
+        addMesh(new THREE.CylinderGeometry(.1,.1,.08,24),brightWhite,plane,[side*1.08,-.34,-.83],[Math.PI/2,0,0],1);
+        addMesh(new THREE.BoxGeometry(.12,.48,.5),porcelain,plane,[side*2.27,.18,.12],[0,0,side*.08],1);
+        addMesh(new THREE.BoxGeometry(1.25,.025,.035),shadowWhite,plane,[side*1.55,.06,-.22],[0,0,0],1);
+      }
+      for(let i=0;i<4;i++) addMesh(new THREE.BoxGeometry(.09,.055,.16),graphite,plane,[-.12+i*.08,.16,2.35],[0,0,0],1);
+      for(let row=0;row<9;row++) for(const side of [-1,1])
+        addMesh(new THREE.SphereGeometry(.035,12,10),graphite,plane,[side*.235,.11,1.65-row*.32],[0,0,0],1);
       return plane;
     }
 
     function addDeskLamp(parent) {
-      const lamp = new THREE.Group();
-      parent.add(lamp);
-      addMesh(new THREE.CylinderGeometry(0.85,0.95,0.16,48), shadowWhite, lamp, [0,-1.7,0], [0,0,0], 1);
-      addMesh(new THREE.CylinderGeometry(0.11,0.11,1.8,24), porcelain, lamp, [0,-0.8,0], [0,0,0], 1);
-      addMesh(new THREE.SphereGeometry(0.16,24,18), shadowWhite, lamp, [0,0.15,0], [0,0,0], 1);
-      addMesh(new THREE.CylinderGeometry(0.1,0.1,1.5,24), porcelain, lamp, [0.55,0.7,0], [0,0,-0.72], 1);
-      addMesh(new THREE.ConeGeometry(0.9,0.85,48,1,true), brightWhite, lamp, [1.05,1.25,0], [0,0,-0.7], 1);
-      addMesh(new THREE.CircleGeometry(0.72,48), softGlow, lamp, [1.34,0.98,0], [0,0,-0.7], 1);
+      const lamp = new THREE.Group(); parent.add(lamp);
+      addMesh(new THREE.CylinderGeometry(.85,.95,.16,48),shadowWhite,lamp,[0,-1.7,0],[0,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.11,.11,1.8,24),porcelain,lamp,[0,-.8,0],[0,0,0],1);
+      addMesh(new THREE.SphereGeometry(.16,24,18),shadowWhite,lamp,[0,.15,0],[0,0,0],1);
+      addMesh(new THREE.CylinderGeometry(.1,.1,1.5,24),porcelain,lamp,[.55,.7,0],[0,0,-.72],1);
+      addMesh(new THREE.ConeGeometry(.9,.85,48,1,true),brightWhite,lamp,[1.05,1.25,0],[0,0,-.7],1);
+      addMesh(new THREE.CircleGeometry(.72,48),softGlow,lamp,[1.34,.98,0],[0,0,0],1);
+      const beam = new THREE.Mesh(new THREE.ConeGeometry(1.05,3.8,48,1,true),
+        new THREE.MeshBasicMaterial({color:0xeaf1ff,transparent:true,opacity:.085,side:THREE.DoubleSide,depthWrite:false}));
+      beam.position.set(.35,-.25,.12); beam.rotation.z=Math.PI/2+.52; lamp.add(beam);
       return lamp;
     }
 
     // A rocket and lit desk lamp share the hero. Later sections introduce
     // an aircraft, a laterally gliding satellite and a camera.
     const hero = makeGroup("hero", 0.85);
-    const heroRocket = addRocket(hero, 0.94);
-    heroRocket.position.set(-1.65,-0.25,0.15);
+    const heroRocket = addRocket(hero, 0.86);
+    heroRocket.position.set(-3.25,-1.45,0.65);
     heroRocket.rotation.set(0.08,0.12,-0.19);
 
     const heroLamp = addDeskLamp(hero);
-    heroLamp.position.set(2.15,1.35,0.45);
-    heroLamp.scale.setScalar(0.78);
+    heroLamp.position.set(3.35,1.95,0.45);
+    heroLamp.scale.setScalar(0.82);
     heroLamp.rotation.set(0.04,0.12,-0.24);
 
     const about = makeGroup("about", 0.95);
@@ -804,32 +835,40 @@ footer {
         // Restrained, object-specific movement: gentle banking and tilting,
         // never a continuous 360-degree spin.
         if (index === 0) {
-          heroRocket.rotation.x = 0.08 + Math.sin(progress * Math.PI) * 0.12;
-          heroRocket.rotation.y = 0.12 + Math.sin(progress * Math.PI * 1.2) * 0.16;
-          heroRocket.rotation.z = -0.19 + Math.sin(progress * Math.PI) * 0.08;
+          const flight = Math.sin(progress * Math.PI * 2.4);
+          heroRocket.position.x = -3.25 + flight * 1.35;
+          heroRocket.position.y = -1.45 + Math.cos(progress * Math.PI * 2.0) * 0.62;
+          heroRocket.position.z = 0.65 + Math.sin(progress * Math.PI * 3.0) * 0.3;
+          heroRocket.rotation.x = 0.08 + Math.sin(progress * Math.PI * 2.0) * 0.18;
+          heroRocket.rotation.y = 0.12 + Math.cos(progress * Math.PI * 2.3) * 0.24;
+          heroRocket.rotation.z = -0.19 + Math.sin(progress * Math.PI * 2.1) * 0.17;
           heroLamp.rotation.x = 0.04 + Math.sin(progress * Math.PI) * 0.035;
           heroLamp.rotation.y = 0.12 + Math.sin(progress * Math.PI) * 0.07;
           heroLamp.rotation.z = -0.24 + Math.sin(progress * Math.PI) * 0.045;
-          const lampGlow = (1 - smooth(0.55, 0.95, progress)) * entering;
+          const lampGlow = smooth(0.08,0.28,progress) * (1 - smooth(0.66,0.94,progress));
           document.documentElement.style.setProperty("--lamp-glow", String(lampGlow));
-          heroLamp.position.x = 2.15 + Math.sin(progress * Math.PI) * 0.12;
+          heroLamp.position.x = 3.35 + Math.sin(progress * Math.PI) * 0.12;
         } else if (index === 1) {
-          aboutPlane.rotation.x = 0.12 + Math.sin(progress * Math.PI) * 0.08;
-          aboutPlane.rotation.y = -0.18 + Math.sin(progress * Math.PI) * 0.1;
-          aboutPlane.rotation.z = -0.12 + Math.sin(progress * Math.PI) * 0.06;
+          aboutPlane.rotation.x = 0.12 + Math.sin(progress * Math.PI * 2.1) * 0.22;
+          aboutPlane.rotation.y = -0.18 + Math.cos(progress * Math.PI * 1.7) * 0.28;
+          aboutPlane.rotation.z = -0.12 + Math.sin(progress * Math.PI * 2.0) * 0.2;
+          aboutPlane.position.x = Math.sin(progress * Math.PI * 2.0) * 0.8;
+          aboutPlane.position.y = Math.cos(progress * Math.PI * 2.0) * 0.24;
         } else if (index === 2) {
           // Satellite glides from left to right across its section.
           object.position.x = (mobile ? 0 : -2.1 + progress * 4.2);
-          workSatellite.rotation.y = 0.12 + Math.sin(progress * Math.PI) * 0.12;
-          workSatellite.rotation.z = -0.08 + Math.sin(progress * Math.PI * 2) * 0.035;
+          workSatellite.rotation.x = 0.16 + Math.sin(progress * Math.PI * 2.0) * 0.12;
+          workSatellite.rotation.y = 0.12 + Math.sin(progress * Math.PI * 1.8) * 0.22;
+          workSatellite.rotation.z = -0.08 + Math.cos(progress * Math.PI * 2.0) * 0.09;
         } else if (index === 3) {
-          skillsCamera.rotation.x = 0.08 + Math.sin(progress * Math.PI) * 0.06;
-          skillsCamera.rotation.y = -0.14 + Math.sin(progress * Math.PI) * 0.09;
-          skillsCamera.rotation.z = -0.08 + Math.sin(progress * Math.PI) * 0.04;
+          skillsCamera.rotation.x = 0.08 + Math.sin(progress * Math.PI * 2.0) * 0.11;
+          skillsCamera.rotation.y = -0.14 + Math.sin(progress * Math.PI * 1.7) * 0.18;
+          skillsCamera.rotation.z = -0.08 + Math.cos(progress * Math.PI * 2.0) * 0.09;
         } else {
-          contactRocket.rotation.x = 0.1 + Math.sin(progress * Math.PI) * 0.1;
-          contactRocket.rotation.y = -0.12 + Math.sin(progress * Math.PI) * 0.12;
-          contactRocket.rotation.z = 0.16 + Math.sin(progress * Math.PI) * 0.05;
+          contactRocket.rotation.x = 0.1 + Math.sin(progress * Math.PI * 2.0) * 0.17;
+          contactRocket.rotation.y = -0.12 + Math.cos(progress * Math.PI * 2.0) * 0.2;
+          contactRocket.rotation.z = 0.16 + Math.sin(progress * Math.PI * 2.2) * 0.14;
+          contactRocket.position.x = Math.sin(progress * Math.PI * 2.0) * 0.75;
         }
       });
     }
