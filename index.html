@@ -120,7 +120,12 @@ h1 .outline {
   /* Keep the outlined headline strong on standard 1080p displays too. */
   -webkit-text-stroke:clamp(2px,0.22vw,3.2px) rgba(255,255,255,.82);
   paint-order:stroke fill;
-  text-shadow:0 0 1px rgba(255,255,255,.12);
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.45),
+    0 3px 0 rgba(120,125,132,.65),
+    0 6px 15px rgba(0,0,0,.7),
+    0 0 calc(var(--lamp-glow,0) * 38px) rgba(245,248,255,.85),
+    0 0 calc(var(--lamp-glow,0) * 90px) rgba(195,215,245,.5);
 }
 .hero-bottom {
   margin-top:65px;
