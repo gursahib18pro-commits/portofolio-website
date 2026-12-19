@@ -228,10 +228,15 @@ footer {
   font-size:9px;color:#777;letter-spacing:1px;
 }
 .reveal {
-  opacity:0;transform:translateY(35px);
+  opacity:1;
+  transform:none;
+}
+.js-ready .reveal {
+  opacity:0;
+  transform:translateY(35px);
   transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
 }
-.reveal.visible {opacity:1;transform:translateY(0)}
+.js-ready .reveal.visible {opacity:1;transform:translateY(0)}
 @media(max-width:700px) {
   nav {padding:20px 6%}
   .nav-links {gap:14px;font-size:8px}
@@ -371,10 +376,10 @@ footer {
 </footer>
 
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js";
-import gsap from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js";
-import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js";
+import * as THREE from "https://esm.sh/three@0.170.0";
+import { RoomEnvironment } from "https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js";
+import { gsap } from "https://esm.sh/gsap@3.12.5";
+import { ScrollTrigger } from "https://esm.sh/gsap@3.12.5/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -566,12 +571,12 @@ function setupEntrance(object,element,index) {
     duration:.16,ease:"power1.out"
   },.64);
 
-  // Object exits upwards as the next section arrives.
+  // Give the object a clear moment on screen before it exits.
   tl.to(object,{
     y:12,z:-2,scale:.08,
     rotation:{x:3.5,y:5,z:3},
-    duration:.36,ease:"power2.in"
-  },.64);
+    duration:.35,ease:"power2.in"
+  },.81);
 
   return tl;
 }
@@ -580,16 +585,8 @@ sections.forEach((section,index)=>{
   setupEntrance(groups[index],section,index);
 });
 
-// Subtle continuous rotation, layered over scroll movement.
-groups.forEach((g,index)=>{
-  gsap.to(g.rotation,{
-    y:"+="+(Math.PI*2),
-    x:"+="+.35,
-    duration:18+index*3,
-    repeat:-1,
-    ease:"none"
-  });
-});
+// The scroll timeline controls each sculpture's rotation so it never
+// fights a second, continuous animation.
 
 // Pointer-based camera parallax.
 let pointerX=0,pointerY=0;
@@ -653,6 +650,7 @@ const observer=new IntersectionObserver(entries=>{
   });
 },{threshold:.12});
 
+document.body.classList.add("js-ready");
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
 // Resize handling.
