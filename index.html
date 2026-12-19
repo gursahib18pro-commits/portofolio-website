@@ -629,55 +629,137 @@ footer {
       );
     }
 
-    // Each section gets its own real 3D sculpture.
+    // Build recognizable, object-like sculptures rather than abstract planet forms.
+    const porcelain = new THREE.MeshStandardMaterial({
+      color: 0xf4f5f6, metalness: 0.24, roughness: 0.24, envMapIntensity: 1.5
+    });
+    const brightWhite = new THREE.MeshStandardMaterial({
+      color: 0xffffff, metalness: 0.12, roughness: 0.19, envMapIntensity: 1.4
+    });
+    const shadowWhite = new THREE.MeshStandardMaterial({
+      color: 0xbfc9cf, metalness: 0.55, roughness: 0.28, envMapIntensity: 1.7
+    });
+    const softGlow = new THREE.MeshBasicMaterial({
+      color: 0xeafaff, transparent: true, opacity: 0.72
+    });
+
+    function addRocket(parent, size = 1) {
+      const rocket = new THREE.Group();
+      parent.add(rocket);
+      // Main fuselage and rounded nose cone.
+      addMesh(new THREE.CylinderGeometry(0.48*size, 0.48*size, 3.5*size, 48), porcelain, rocket, [0, 0, 0], [0,0,0], 1);
+      addMesh(new THREE.ConeGeometry(0.48*size, 1.18*size, 48), brightWhite, rocket, [0, 2.28*size, 0], [0,0,0], 1);
+      addMesh(new THREE.CylinderGeometry(0.51*size, 0.51*size, 0.18*size, 48), shadowWhite, rocket, [0, -1.72*size, 0], [0,0,0], 1);
+      // Three swept fins make the silhouette read clearly as a rocket.
+      for (let i=0; i<3; i++) {
+        const fin = new THREE.Shape();
+        fin.moveTo(0, -0.2*size);
+        fin.lineTo(0.22*size, -1.18*size);
+        fin.lineTo(0.92*size, -1.55*size);
+        fin.lineTo(0.72*size, -0.15*size);
+        fin.closePath();
+        const finMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(fin, {depth:0.12*size, bevelEnabled:true, bevelSegments:2, steps:1, bevelSize:0.035*size, bevelThickness:0.035*size}), brightWhite);
+        const angle = i * Math.PI * 2 / 3;
+        finMesh.position.set(0, 0, 0);
+        finMesh.rotation.y = angle;
+        finMesh.position.x = Math.sin(angle) * 0.36*size;
+        finMesh.position.z = Math.cos(angle) * 0.36*size;
+        rocket.add(finMesh);
+      }
+      // Small dark-rimmed porthole and engine bell.
+      addMesh(new THREE.CylinderGeometry(0.19*size,0.19*size,0.09*size,40), shadowWhite, rocket, [0,0.72*size,0.455*size], [Math.PI/2,0,0], 1);
+      addMesh(new THREE.CircleGeometry(0.135*size,40), softGlow, rocket, [0,0.72*size,0.51*size], [0,0,0], 1);
+      addMesh(new THREE.CylinderGeometry(0.28*size,0.43*size,0.48*size,40,1,true), shadowWhite, rocket, [0,-2.0*size,0], [0,0,0], 1);
+      addMesh(new THREE.ConeGeometry(0.29*size,0.95*size,40), softGlow, rocket, [0,-2.68*size,0], [Math.PI,0,0], 1);
+      return rocket;
+    }
+
+    function addBranch(parent, scale = 1) {
+      const branch = new THREE.Group();
+      parent.add(branch);
+      const limbMaterial = new THREE.MeshStandardMaterial({color:0xe8edf0, metalness:0.18, roughness:0.38});
+      function limb(points, radius) {
+        const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(p[0]*scale,p[1]*scale,p[2]*scale)));
+        branch.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, radius*scale, 10, false), limbMaterial));
+      }
+      limb([[0,-2,0],[0,-1,0],[0.08,0,0],[0.25,1.1,0],[0.6,2.1,0.1]],0.105);
+      limb([[0.05,-0.35,0],[ -0.7,0.35,0.08],[-1.35,1.1,0.1],[-1.55,1.8,0.1]],0.075);
+      limb([[0.18,0.55,0],[0.85,1.0,-0.05],[1.35,1.75,-0.08],[1.4,2.2,-0.08]],0.072);
+      limb([[-0.78,0.45,0.08],[-1.35,0.55,0.08],[-1.9,0.95,0.1]],0.05);
+      limb([[0.9,1.05,-0.05],[1.45,1.05,-0.05],[1.9,1.45,-0.05]],0.05);
+      // Long, sculpted leaves at the branch tips.
+      const leafGeo = new THREE.SphereGeometry(0.34,24,16);
+      [[-1.55,1.95,0.1,-0.6],[-2.0,1.02,0.1,-1.0],[1.42,2.35,-0.08,0.55],[2.0,1.55,-0.05,0.95],[0.62,2.25,0.1,0.45],[-1.25,1.35,0.1,-0.5]].forEach(([x,y,z,rz])=>{
+        const leaf = new THREE.Mesh(leafGeo, brightWhite);
+        leaf.position.set(x*scale,y*scale,z*scale);
+        leaf.scale.set(0.42*scale,1.0*scale,0.16*scale);
+        leaf.rotation.z=rz;
+        branch.add(leaf);
+      });
+      return branch;
+    }
+
+    function addSatellite(parent) {
+      const satellite = new THREE.Group();
+      parent.add(satellite);
+      addMesh(new THREE.BoxGeometry(1.25,1.05,1.05), porcelain, satellite, [0,0,0], [0.2,0.35,0.1], 1);
+      addMesh(new THREE.CylinderGeometry(0.32,0.32,0.12,32), shadowWhite, satellite, [0,0,0.58], [Math.PI/2,0,0], 1);
+      for (const side of [-1,1]) {
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(1.75,0.09,1.0), brightWhite);
+        panel.position.set(side*1.52,0,0);
+        satellite.add(panel);
+        for(let j=0;j<5;j++) addMesh(new THREE.BoxGeometry(0.018,0.095,0.98), shadowWhite, satellite, [side*(0.85+j*0.33),0.055,0], [0,0,0], 1);
+        addMesh(new THREE.CylinderGeometry(0.035,0.035,0.65,12), shadowWhite, satellite, [side*2.45,0,0], [0,0,Math.PI/2], 1);
+      }
+      addMesh(new THREE.CylinderGeometry(0.06,0.06,1.1,16), shadowWhite, satellite, [0,-0.95,0], [0,0,0], 1);
+      return satellite;
+    }
+
+    function addAirplane(parent) {
+      const plane = new THREE.Group();
+      parent.add(plane);
+      addMesh(new THREE.CylinderGeometry(0.22,0.28,4.3,32), porcelain, plane, [0,0,0], [Math.PI/2,0,0], 1);
+      addMesh(new THREE.ConeGeometry(0.22,0.75,32), brightWhite, plane, [0,0,2.5], [Math.PI/2,0,0], 1);
+      addMesh(new THREE.BoxGeometry(3.7,0.12,1.05), brightWhite, plane, [0,0.1,0.25], [0,0,0], 1);
+      addMesh(new THREE.BoxGeometry(1.55,0.1,0.62), porcelain, plane, [0,0.12,-1.75], [0,0,0], 1);
+      addMesh(new THREE.BoxGeometry(0.12,1.0,0.72), brightWhite, plane, [0,0.5,-1.8], [0,0,0], 1);
+      for(const side of [-1,1]) addMesh(new THREE.CylinderGeometry(0.17,0.17,0.72,24), shadowWhite, plane, [side*0.48,-0.35,-0.45], [0,0,Math.PI/2], 1);
+      return plane;
+    }
+
+    function addDeskLamp(parent) {
+      const lamp = new THREE.Group();
+      parent.add(lamp);
+      addMesh(new THREE.CylinderGeometry(0.85,0.95,0.16,48), shadowWhite, lamp, [0,-1.7,0], [0,0,0], 1);
+      addMesh(new THREE.CylinderGeometry(0.11,0.11,1.8,24), porcelain, lamp, [0,-0.8,0], [0,0,0], 1);
+      addMesh(new THREE.SphereGeometry(0.16,24,18), shadowWhite, lamp, [0,0.15,0], [0,0,0], 1);
+      addMesh(new THREE.CylinderGeometry(0.1,0.1,1.5,24), porcelain, lamp, [0.55,0.7,0], [0,0,-0.72], 1);
+      addMesh(new THREE.ConeGeometry(0.9,0.85,48,1,true), brightWhite, lamp, [1.05,1.25,0], [0,0,-0.7], 1);
+      addMesh(new THREE.CircleGeometry(0.72,48), softGlow, lamp, [1.34,0.98,0], [0,0,-0.7], 1);
+      return lamp;
+    }
+
+    // Five distinct, recognizable white 3D objects: a rising rocket,
+    // an organic tree branch, a satellite, an aircraft and a desk lamp.
     const hero = makeGroup("hero", 0.9);
-    addSphere(hero, 1.65, [0, 0, 0]);
-    addRing(hero, 2.25, 0.055, [0, 0, 0], [0.7, 0.2, 0.45]);
-    addRing(hero, 1.95, 0.035, [0, 0, 0], [1.1, 0.7, 0.1], darkChrome);
-    addTube(hero, 4.8, 0.16, [-1.8, -0.6, -0.8], [0, 0, 0.9]);
-    addCrystal(hero, 0.55, [1.8, 1.5, 0.4]);
+    const heroRocket = addRocket(hero, 1.18);
+    heroRocket.rotation.z = -0.16;
 
     const about = makeGroup("about", 0.9);
-    addCrystal(about, 2.1, [0, 0, 0]);
-    addRing(about, 2.8, 0.09, [0, 0, 0], [1.2, 0.2, 0.7]);
-    addRing(about, 2.45, 0.045, [0, 0, 0], [0.3, 1.1, 0.3], darkChrome);
-    addSphere(about, 0.5, [-2, 1, 0.5]);
-    addSphere(about, 0.35, [1.8, -1.7, 0.8], crystal);
+    const aboutBranch = addBranch(about, 1.22);
+    aboutBranch.rotation.z = -0.16;
 
     const work = makeGroup("work", 0.85);
-    addMesh(
-      new THREE.BoxGeometry(2.5, 2.5, 2.5),
-      glass,
-      work,
-      [0, 0, 0],
-      [0.4, 0.6, 0.2],
-      1
-    );
-    addMesh(
-      new THREE.BoxGeometry(2.62, 2.62, 2.62),
-      innerGlow,
-      work,
-      [0, 0, 0],
-      [0.4, 0.6, 0.2],
-      1
-    );
-    addTube(work, 6, 0.22, [-2.2, 0, -0.8], [0, 0, 0.9]);
-    addTube(work, 5, 0.12, [2.1, 1.2, 0.3], [0.4, 0, -0.7]);
-    addRing(work, 1.7, 0.1, [0, 0, 1.6], [1, 0.2, 0.5]);
+    const workSatellite = addSatellite(work);
+    workSatellite.rotation.set(0.45,0.25,-0.2);
 
     const skills = makeGroup("skills", 0.9);
-    addSphere(skills, 1.25, [0, 0, 0]);
-    addSphere(skills, 0.55, [-1.9, 1.3, 0.3], crystal);
-    addSphere(skills, 0.42, [1.9, -1.4, 0.5]);
-    addRing(skills, 2, 0.13, [0, 0, 0], [0.8, 0.5, 0.3]);
-    addRing(skills, 1.65, 0.055, [0, 0, 0], [1.3, 0.1, 0.8], darkChrome);
-    addTube(skills, 4, 0.12, [0, -2.3, -0.5], [0, 0, 0.4]);
+    const skillsPlane = addAirplane(skills);
+    skillsPlane.rotation.set(0.25,-0.35,-0.25);
 
     const contact = makeGroup("contact", 0.8);
-    addSphere(contact, 1.5, [0, 0, 0]);
-    addTube(contact, 5, 0.36, [0, 0, -0.2], [0, 0, Math.PI / 2]);
-    addRing(contact, 1.9, 0.08, [0, 0, 0], [0.5, 0.8, 0.2]);
-    addCrystal(contact, 0.65, [1.7, 1.6, 0.5]);
+    const contactLamp = addDeskLamp(contact);
+    contactLamp.rotation.z = -0.18;
 
     const sculptures = [hero, about, work, skills, contact];
     const sections = Array.from(document.querySelectorAll("[data-scene]"));
@@ -706,7 +788,7 @@ footer {
         const leaving = smooth(0.68, 0.99, progress);
         const scale = (0.045 + entering * 1.34) * (1 - leaving * 0.95);
 
-        object.position.x = (mobile ? 0.85 : object.userData.desktopX)
+        object.position.x = (mobile ? 0.15 : object.userData.desktopX)
           + Math.sin(progress * Math.PI * 2 + index) * 0.18;
         object.position.y = -10 * (1 - entering) + 11 * leaving;
         object.position.z = -2 + entering * 1.2 - leaving * 1.5;
