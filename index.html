@@ -1,983 +1,245 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050507">
-<title>BEYOND® — Creative Portfolio</title>
+<meta name="theme-color" content="#08090d">
+<title>Sam Morgan — Cinematographer & Visual Storyteller</title>
+<meta name="description" content="Sam Morgan is a cinematographer and visual storyteller creating striking images for film, music and brands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#050507;
-  --white:#f4f3ef;
-  --muted:#88888f;
-  --line:rgba(255,255,255,.14);
-  --cyan:#a5f3ff;
+:root{--bg:#08090d;--ink:#f4f1eb;--muted:#a4a4a7;--line:rgba(255,255,255,.15);--orange:#ff784f;--gold:#e8bd87}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.ambient{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,120,79,.09),transparent 68%);pointer-events:none;z-index:1;transform:translate(-50%,-50%)}
+nav{position:fixed;z-index:20;top:0;left:0;width:100%;padding:26px 6%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(8,9,13,.8),transparent)}
+.brand{font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.brand span{color:var(--orange)}
+.navlinks{display:flex;gap:32px;font:10px 'DM Mono',monospace;letter-spacing:1.6px;text-transform:uppercase;color:#d1d0ce}
+.navlinks a{opacity:.72;transition:.25s}.navlinks a:hover{opacity:1;color:var(--orange)}
+.navstatus{font:9px 'DM Mono',monospace;letter-spacing:1.3px;color:#aaa}
+main{position:relative;z-index:3}
+section{position:relative;min-height:100svh;padding:130px 9%;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
+.hero{min-height:100svh;padding-top:155px;background:radial-gradient(ellipse at 72% 48%,rgba(111,76,56,.17),transparent 44%),linear-gradient(120deg,#08090d 20%,#111116 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,13,.15),transparent 65%),url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85") center/cover;opacity:.17;mix-blend-mode:screen;pointer-events:none}
+.hero-copy{position:relative;z-index:4;width:min(850px,80%);pointer-events:none}
+.kicker,.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:2.5px;text-transform:uppercase;color:#c5bcb3;display:flex;align-items:center;gap:13px}
+.kicker:before,.eyebrow:before{content:"";width:30px;height:1px;background:var(--orange)}
+.hero h1{font-size:clamp(76px,13.6vw,190px);line-height:.78;letter-spacing:-.105em;font-weight:600;margin:35px 0 38px;text-transform:uppercase}
+.hero h1 .second{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(245,240,232,.78);font-weight:400}
+.hero h1 .name{font-size:.32em;letter-spacing:.04em;display:block;margin-top:32px;color:var(--orange);-webkit-text-stroke:0;font-weight:500}
+.hero-intro{max-width:430px;font-size:14px;line-height:1.9;color:#c2c0bd}
+.hero-meta{display:flex;align-items:center;gap:30px;margin-top:52px;font:9px 'DM Mono',monospace;letter-spacing:1.6px;color:#a8a4a0;text-transform:uppercase}
+.scroll-cue{display:flex;align-items:center;gap:13px}.scroll-cue i{display:block;width:55px;height:1px;background:var(--orange)}
+.hero-index{position:absolute;right:8%;bottom:11%;z-index:4;font:10px 'DM Mono',monospace;letter-spacing:2px;color:#a7a09a;writing-mode:vertical-rl}
+.section-wrap{width:100%;position:relative;z-index:4}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:54px}
+.index{font:10px 'DM Mono',monospace;letter-spacing:2px;color:#85838a}
+h2{font-size:clamp(48px,8vw,108px);line-height:.91;letter-spacing:-.085em;font-weight:500}
+h2 em{font-family:'Playfair Display',serif;font-weight:500;color:var(--orange);letter-spacing:-.06em}
+.about{background:linear-gradient(110deg,#101015,#0b0c10)}
+.about-grid{display:grid;grid-template-columns:1.1fr .8fr;gap:12%;align-items:end}
+.about-copy{font-size:clamp(19px,2.3vw,29px);line-height:1.48;letter-spacing:-1px;color:#e4e0da;max-width:510px}
+.about-copy span{color:#8c8987}
+.about-aside{border-left:1px solid var(--orange);padding:5px 0 5px 25px;color:#aaa;font-size:13px;line-height:1.9;max-width:330px}
+.stats{display:flex;gap:55px;margin-top:65px}.stat strong{display:block;font-size:32px;font-weight:500;letter-spacing:-2px}.stat span{font:9px 'DM Mono',monospace;color:#888;letter-spacing:1.5px;text-transform:uppercase}
+.work{background:#0b0b10}
+.work-intro{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:40px}
+.work-intro p{max-width:300px;color:#999;font-size:12px;line-height:1.8}
+.film-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.film-card{position:relative;min-height:310px;overflow:hidden;background:#17171b;border:1px solid rgba(255,255,255,.12)}
+.film-card.tall{grid-row:span 2;min-height:635px}
+.film-card img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;filter:saturate(.72) brightness(.76);transition:transform .8s,filter .8s}
+.film-card:hover img{transform:scale(1.045);filter:saturate(1) brightness(.9)}
+.film-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent 65%)}
+.film-caption{position:absolute;z-index:2;left:25px;right:25px;bottom:24px;display:flex;align-items:end;justify-content:space-between}
+.film-caption small{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:#e1b99b}.film-caption h3{font-size:clamp(22px,3vw,36px);font-weight:500;letter-spacing:-1.5px;margin-top:7px}.film-caption p{font-size:10px;color:#aaa;margin-top:5px}
+.film-arrow{font-size:24px;color:var(--orange)}
+.approach{background:radial-gradient(ellipse at 80% 50%,rgba(174,109,69,.1),transparent 45%),#101014}
+.approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:12%;align-items:center}
+.approach-text{font-size:15px;line-height:2;color:#aaa;max-width:420px;margin-top:30px}
+.process{margin-top:44px;border-top:1px solid var(--line)}
+.process-row{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);font-size:12px;color:#c8c4bf}
+.process-row span:first-child{font:10px 'DM Mono',monospace;color:var(--orange)}
+.gear-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.gear-item{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
+.gear-item strong{font-size:14px;font-weight:500}.gear-item span{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#85838a;text-align:right}
+.contact{min-height:90svh;text-align:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,rgba(255,120,79,.12),transparent 48%),#090a0e}
+.contact .section-wrap{display:flex;align-items:center;flex-direction:column}
+.contact h2{font-size:clamp(62px,12vw,155px);margin-top:35px}.contact h2 span{color:transparent;-webkit-text-stroke:1px #e9e3dc}
+.contact p{max-width:360px;color:#a9a5a0;font-size:13px;line-height:1.9;margin:30px auto}
+.contact-button{display:inline-flex;align-items:center;gap:25px;border:1px solid rgba(255,255,255,.45);border-radius:100px;padding:18px 25px;font:10px 'DM Mono',monospace;letter-spacing:1.4px;text-transform:uppercase;transition:.3s}
+.contact-button:hover{background:var(--orange);border-color:var(--orange);color:#111}
+footer{position:relative;z-index:4;padding:26px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:9px 'DM Mono',monospace;letter-spacing:1.3px;color:#777}
+.reveal{opacity:1;transform:none}
+@media(max-width:760px){
+ nav{padding:20px 6%}.navlinks{gap:13px;font-size:8px}.navstatus{display:none}
+ section{padding:110px 7%}.hero{padding-top:145px}.hero-copy{width:100%}.hero h1{font-size:clamp(70px,17vw,120px)}
+ .hero:after{background-position:60% center;opacity:.13}.hero-meta{gap:17px;flex-wrap:wrap}
+ .about-grid,.approach-grid{grid-template-columns:1fr;gap:35px}.stats{gap:28px;flex-wrap:wrap}
+ .work-intro{display:block}.work-intro p{margin-top:20px}.film-grid{grid-template-columns:1fr}.film-card.tall{grid-row:auto;min-height:420px}.film-card{min-height:270px}
+ .gear-list{grid-template-columns:1fr}.hero-index{right:5%;bottom:7%}
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:auto;background:var(--bg)}
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:Manrope,sans-serif;
-  overflow-x:hidden;
-}
-a {color:inherit;text-decoration:none}
-#scene {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:2;
-  pointer-events:none;
-}
-.noise {
-  position:fixed;
-  inset:0;
-  z-index:8;
-  pointer-events:none;
-  opacity:.055;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-}
-.cursor-glow {
-  position:fixed;
-  width:300px;height:300px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(120,220,255,.055),transparent 70%);
-  pointer-events:none;
-  z-index:1;
-  transform:translate(-50%,-50%);
-}
-nav {
-  position:fixed;
-  top:0;left:0;width:100%;
-  padding:25px 5.5%;
-  display:flex;align-items:center;justify-content:space-between;
-  z-index:20;
-  mix-blend-mode:difference;
-}
-.logo {
-  font-size:19px;font-weight:800;letter-spacing:-1.5px;
-}
-.logo span {color:var(--cyan)}
-.nav-links {
-  display:flex;gap:34px;
-  font-family:"DM Mono",monospace;
-  font-size:10px;text-transform:uppercase;letter-spacing:1.5px;
-}
-.nav-links a {opacity:.7;transition:.3s}
-.nav-links a:hover {opacity:1;color:var(--cyan)}
-.nav-right {
-  font-family:"DM Mono",monospace;
-  font-size:10px;letter-spacing:1px;color:#c5c5ca;
-}
-main {position:relative;z-index:3}
-section {
-  min-height:100svh;
-  position:relative;
-  display:flex;
-  align-items:center;
-  padding:120px 10%;
-  overflow:hidden;
-  border-bottom:1px solid rgba(255,255,255,.055);
-}
-.hero {
-  min-height:100svh;
-  padding-top:150px;
-}
-.hero-content {position:relative;z-index:4;max-width:850px}
-.eyebrow {
-  display:flex;align-items:center;gap:12px;
-  font-family:"DM Mono",monospace;
-  text-transform:uppercase;
-  font-size:10px;letter-spacing:2px;color:#aaaab1;
-  margin-bottom:35px;
-}
-.eyebrow:before {
-  content:"";width:27px;height:1px;background:var(--cyan);
-}
-h1 {
-  font-size:clamp(76px,13.5vw,190px);
-  line-height:.79;
-  letter-spacing:-.105em;
-  font-weight:700;
-  color:#e8e9eb;
-  transform:perspective(900px) rotateY(-5deg);
-  transform-origin:left center;
-  text-shadow:
-    0 1px 0 #aeb2b8, 0 2px 0 #777d84, 0 3px 0 #555b62,
-    0 5px 0 #343940, 0 8px 18px rgba(0,0,0,.65),
-    0 0 calc(var(--lamp-glow,0) * 34px) rgba(245,248,255,.9),
-    0 0 calc(var(--lamp-glow,0) * 82px) rgba(195,215,245,.5);
-  transition:text-shadow .25s ease;
-}
-h1 .outline {
-  color:transparent;
-  /* Keep the outlined headline strong on standard 1080p displays too. */
-  -webkit-text-stroke:clamp(2px,0.22vw,3.2px) rgba(255,255,255,.82);
-  paint-order:stroke fill;
-  text-shadow:
-    0 1px 0 rgba(255,255,255,.45),
-    0 3px 0 rgba(120,125,132,.65),
-    0 6px 15px rgba(0,0,0,.7),
-    0 0 calc(var(--lamp-glow,0) * 38px) rgba(245,248,255,.85),
-    0 0 calc(var(--lamp-glow,0) * 90px) rgba(195,215,245,.5);
-}
-.hero-bottom {
-  margin-top:65px;
-  display:flex;align-items:flex-end;justify-content:space-between;
-  max-width:760px;
-}
-.hero-bottom p {
-  max-width:310px;
-  color:#a1a1a8;
-  font-size:13px;line-height:1.9;
-}
-.scroll-indicator {
-  font-family:"DM Mono",monospace;
-  font-size:9px;letter-spacing:2px;color:#aaa;
-  display:flex;align-items:center;gap:14px;
-}
-.scroll-line {
-  width:65px;height:1px;background:#555;
-  position:relative;overflow:hidden;
-}
-.scroll-line:after {
-  content:"";position:absolute;left:-50%;width:50%;height:100%;
-  background:var(--cyan);animation:lineMove 1.8s infinite;
-}
-@keyframes lineMove {to{left:110%}}
-.section-inner {width:100%;position:relative;z-index:4}
-.section-top {
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:55px;
-}
-.section-number {
-  font-family:"DM Mono",monospace;
-  color:#777;font-size:10px;letter-spacing:2px;
-}
-h2 {
-  font-size:clamp(48px,8vw,112px);
-  line-height:.92;letter-spacing:-.085em;font-weight:500;
-  max-width:800px;
-}
-h2 em {font-style:normal;color:transparent;-webkit-text-stroke:1px #888}
-.section-description {
-  color:#a2a2a8;font-size:14px;line-height:1.9;
-  max-width:350px;margin-top:35px;
-}
-.about-layout {
-  display:grid;grid-template-columns:1fr 1fr;gap:10%;
-  align-items:end;
-}
-.about-note {
-  font-size:clamp(20px,2.6vw,34px);
-  line-height:1.4;letter-spacing:-1.5px;
-  max-width:460px;
-}
-.about-note span {color:#777}
-.work-grid {
-  display:grid;grid-template-columns:1fr 1fr;gap:16px;
-  margin-top:45px;
-}
-.project {
-  min-height:230px;
-  padding:28px;
-  border:1px solid var(--line);
-  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
-  display:flex;flex-direction:column;justify-content:space-between;
-  transition:border-color .4s,background .4s,transform .4s;
-}
-.project:hover {
-  border-color:rgba(165,243,255,.5);
-  background:rgba(165,243,255,.035);
-  transform:translateY(-5px);
-}
-.project-top {
-  display:flex;justify-content:space-between;
-  font-family:"DM Mono",monospace;font-size:10px;color:#888;
-}
-.project h3 {font-size:clamp(24px,3vw,38px);letter-spacing:-2px;font-weight:500}
-.project p {font-size:11px;color:#888;margin-top:8px}
-.project-arrow {font-size:23px;color:var(--cyan)}
-.skills-list {
-  display:flex;flex-wrap:wrap;gap:10px;margin-top:55px;
-  max-width:760px;
-}
-.skill {
-  border:1px solid var(--line);
-  border-radius:100px;
-  padding:15px 22px;
-  font-size:12px;color:#c9c9ce;
-  background:rgba(255,255,255,.025);
-  transition:.3s;
-}
-.skill:hover {border-color:var(--cyan);color:var(--cyan)}
-.contact {
-  min-height:100svh;
-  text-align:center;
-  justify-content:center;
-}
-.contact .section-inner {display:flex;flex-direction:column;align-items:center}
-.contact h2 {font-size:clamp(65px,12vw,155px);max-width:1000px}
-.contact h2 span {color:transparent;-webkit-text-stroke:1px #aaa}
-.contact-text {
-  color:#999;font-size:13px;line-height:1.8;
-  max-width:330px;margin:35px auto;
-}
-.contact-link {
-  display:inline-flex;align-items:center;gap:22px;
-  border:1px solid rgba(255,255,255,.4);
-  padding:18px 26px;border-radius:100px;
-  font-size:11px;letter-spacing:1px;text-transform:uppercase;
-  transition:.3s;
-}
-.contact-link:hover {background:var(--white);color:#050507}
-footer {
-  position:relative;z-index:4;
-  padding:25px 5.5%;
-  display:flex;justify-content:space-between;
-  font-family:"DM Mono",monospace;
-  font-size:9px;color:#777;letter-spacing:1px;
-}
-.reveal { opacity:1; transform:none; }
-@media(max-width:700px) {
-  nav {padding:20px 6%}
-  .nav-links {gap:14px;font-size:8px}
-  .nav-right {display:none}
-  section {padding:110px 7%}
-  .hero {padding-top:140px}
-  .hero-bottom {align-items:flex-start;gap:35px;flex-direction:column}
-  .about-layout {grid-template-columns:1fr;gap:45px}
-  .work-grid {grid-template-columns:1fr}
-  .project {min-height:190px}
-  .section-top {margin-bottom:35px}
-  .section-description {font-size:12px}
-  .cursor-glow {display:none}
-  footer {gap:20px;flex-wrap:wrap}
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-<canvas id="scene"></canvas>
-<div class="noise"></div>
-<div class="cursor-glow" id="glow"></div>
-
+<canvas id="scene"></canvas><div class="grain"></div><div class="ambient" id="ambient"></div>
 <nav>
-  <a class="logo" href="#home">BEYOND<span>®</span></a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <div class="nav-right">AVAILABLE FOR PROJECTS ↗</div>
+ <a class="brand" href="#home">SAM MORGAN<span>®</span></a>
+ <div class="navlinks"><a href="#about">Profile</a><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a></div>
+ <div class="navstatus">DIRECTOR OF PHOTOGRAPHY · NYC / WORLDWIDE</div>
 </nav>
-
 <main>
 <section class="hero" id="home" data-scene="hero">
-  <div class="hero-content">
-    <div class="eyebrow">Independent creative portfolio · 2026</div>
-    <h1>THINK<br><span class="outline">BEYOND.</span></h1>
-    <div class="hero-bottom">
-      <p>Exploring the intersection of design, technology and imagination. Building digital experiences that refuse to be ordinary.</p>
-      <div class="scroll-indicator">
-        SCROLL TO EXPLORE <span class="scroll-line"></span>
-      </div>
-    </div>
-  </div>
+ <div class="hero-copy">
+  <div class="kicker">Cinematographer · Visual storyteller</div>
+  <h1>MAKE<br><span class="second">IT FEEL.</span><span class="name">SAM MORGAN — DP</span></h1>
+  <p class="hero-intro">I shape light, movement and atmosphere into images that stay with you. Cinematography for stories worth seeing.</p>
+  <div class="hero-meta"><span>Commercial · Film · Music</span><span class="scroll-cue">SCROLL TO EXPLORE <i></i> ↓</span></div>
+ </div>
+ <div class="hero-index">REEL / 2026 — 001</div>
 </section>
-
-<section id="about" data-scene="about">
-  <div class="section-inner">
-    <div class="section-top">
-      <div class="eyebrow">01 / The perspective</div>
-      <div class="section-number">ABOUT — 001</div>
-    </div>
-    <div class="about-layout">
-      <div>
-        <h2 class="reveal">NOT HERE<br>TO BE <em>ORDINARY.</em></h2>
-        <p class="section-description reveal">Curiosity is the starting point. Every idea is an opportunity to create something unexpected, meaningful and memorable.</p>
-      </div>
-      <div class="about-note reveal">
-        I believe the future belongs to people who <span>imagine differently, experiment boldly and build fearlessly.</span>
-      </div>
-    </div>
+<section class="about" id="about" data-scene="about">
+ <div class="section-wrap">
+  <div class="section-head"><div class="eyebrow">01 / Behind the frame</div><div class="index">THE PERSON — 001</div></div>
+  <div class="about-grid">
+   <div><h2>EVERY FRAME<br>HAS A <em>FEELING.</em></h2><div class="stats"><div class="stat"><strong>01</strong><span>Point of view</span></div><div class="stat"><strong>24</strong><span>Frames / second</span></div><div class="stat"><strong>∞</strong><span>Ways to tell it</span></div></div></div>
+   <div><p class="about-copy">I'm Sam. A cinematographer drawn to <span>bold light, honest moments and images with a pulse.</span></p><p class="about-aside">From the first location scout to the final frame, I bring a calm set, a curious eye and an obsession with the details most people miss.</p></div>
   </div>
+ </div>
 </section>
-
-<section id="work" data-scene="work">
-  <div class="section-inner">
-    <div class="section-top">
-      <div class="eyebrow">02 / Selected explorations</div>
-      <div class="section-number">WORK — 002</div>
-    </div>
-    <h2 class="reveal">IDEAS INTO<br><em>EXPERIENCE.</em></h2>
-    <div class="work-grid">
-      <a class="project reveal" href="#contact">
-        <div class="project-top"><span>01 / DIGITAL</span><span>2026</span></div>
-        <div><h3>Digital Worlds</h3><p>Immersive web experiences & creative direction</p></div>
-        <div class="project-arrow">↗</div>
-      </a>
-      <a class="project reveal" href="#contact">
-        <div class="project-top"><span>02 / CONCEPT</span><span>2026</span></div>
-        <div><h3>Future Objects</h3><p>Experimental product concepts & visual design</p></div>
-        <div class="project-arrow">↗</div>
-      </a>
-      <a class="project reveal" href="#contact">
-        <div class="project-top"><span>03 / INTERACTIVE</span><span>2026</span></div>
-        <div><h3>Motion Studies</h3><p>Movement, interaction & digital storytelling</p></div>
-        <div class="project-arrow">↗</div>
-      </a>
-      <a class="project reveal" href="#contact">
-        <div class="project-top"><span>04 / EXPERIMENT</span><span>2026</span></div>
-        <div><h3>New Dimensions</h3><p>3D forms, materials & visual exploration</p></div>
-        <div class="project-arrow">↗</div>
-      </a>
-    </div>
+<section class="work" id="work" data-scene="work">
+ <div class="section-wrap">
+  <div class="section-head"><div class="eyebrow">02 / A few frames</div><div class="index">SELECTED VISUALS — 002</div></div>
+  <div class="work-intro"><h2>STORIES IN<br><em>LIGHT.</em></h2><p>A selection of visual directions, moods and cinematic frames. Each project begins with a feeling — then we find the image.</p></div>
+  <div class="film-grid">
+   <a class="film-card tall" href="#contact"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85" alt="Cinematic film set with dramatic lighting"><div class="film-caption"><div><small>01 / NARRATIVE FILM</small><h3>After the Last Light</h3><p>Visual development · Drama</p></div><span class="film-arrow">↗</span></div></a>
+   <a class="film-card" href="#contact"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85" alt="Cinematic production camera"><div class="film-caption"><div><small>02 / COMMERCIAL</small><h3>Objects of Desire</h3><p>Product film · Art direction</p></div><span class="film-arrow">↗</span></div></a>
+   <a class="film-card" href="#contact"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Atmospheric landscape at golden hour"><div class="film-caption"><div><small>03 / VISUAL STUDY</small><h3>Golden Hour</h3><p>Landscape · Natural light</p></div><span class="film-arrow">↗</span></div></a>
   </div>
+ </div>
 </section>
-
-<section id="skills" data-scene="skills">
-  <div class="section-inner">
-    <div class="section-top">
-      <div class="eyebrow">03 / The toolkit</div>
-      <div class="section-number">SKILLS — 003</div>
-    </div>
-    <h2 class="reveal">BUILT WITH<br><em>CURIOSITY.</em></h2>
-    <p class="section-description reveal">A growing toolkit for turning ambitious ideas into real digital experiences.</p>
-    <div class="skills-list reveal">
-      <span class="skill">Creative Direction</span>
-      <span class="skill">Web Design</span>
-      <span class="skill">3D Experiments</span>
-      <span class="skill">HTML & CSS</span>
-      <span class="skill">JavaScript</span>
-      <span class="skill">Motion Design</span>
-      <span class="skill">Visual Thinking</span>
-      <span class="skill">Prototyping</span>
-    </div>
+<section class="approach" id="approach" data-scene="approach">
+ <div class="section-wrap">
+  <div class="section-head"><div class="eyebrow">03 / How I work</div><div class="index">THE CRAFT — 003</div></div>
+  <div class="approach-grid">
+   <div><h2>TECHNIQUE<br>WITH <em>INTENTION.</em></h2><p class="approach-text">The camera is only the beginning. The real work is knowing where to place it, what to leave in shadow, and when to let a moment breathe.</p><div class="process"><div class="process-row"><span>01</span><span>Listen to the story</span><span>↗</span></div><div class="process-row"><span>02</span><span>Shape the visual language</span><span>↗</span></div><div class="process-row"><span>03</span><span>Build the frame together</span><span>↗</span></div><div class="process-row"><span>04</span><span>Capture the feeling</span><span>↗</span></div></div></div>
+   <div><div class="eyebrow">On set / In the kit</div><div class="gear-list">
+    <div class="gear-item"><strong>Cinema camera systems</strong><span>IMAGE</span></div><div class="gear-item"><strong>Prime & zoom lenses</strong><span>OPTICS</span></div>
+    <div class="gear-item"><strong>Wireless follow focus</strong><span>CONTROL</span></div><div class="gear-item"><strong>Director's monitor</strong><span>MONITORING</span></div>
+    <div class="gear-item"><strong>Gimbal & stabilisation</strong><span>MOVEMENT</span></div><div class="gear-item"><strong>Lighting & modifiers</strong><span>LIGHT</span></div>
+    <div class="gear-item"><strong>Matte box & filters</strong><span>SHAPING</span></div><div class="gear-item"><strong>Drone cinematography</strong><span>PERSPECTIVE</span></div>
+   </div></div>
   </div>
+ </div>
 </section>
-
 <section class="contact" id="contact" data-scene="contact">
-  <div class="section-inner">
-    <div class="eyebrow">04 / Start something</div>
-    <h2 class="reveal">LET'S MAKE<br><span>IT MATTER.</span></h2>
-    <p class="contact-text reveal">Have an idea that deserves to exist? Let's turn imagination into something real.</p>
-    <a class="contact-link reveal" href="mailto:hello@example.com">Start a conversation <span>↗</span></a>
-  </div>
+ <div class="section-wrap">
+  <div class="eyebrow">04 / Your story starts here</div>
+  <h2>LET'S MAKE<br><span>A SCENE.</span></h2>
+  <p>Have a story, a campaign or a frame in mind? Tell me what you're imagining. We'll make it real.</p>
+  <a class="contact-button" href="mailto:hello@sammorganfilms.com">Talk about your project <span>↗</span></a>
+ </div>
 </section>
 </main>
-
-<footer>
-  <span>BEYOND® — CREATIVE PORTFOLIO</span>
-  <span>DESIGNED TO EXPLORE THE UNEXPECTED</span>
-  <span>© 2026</span>
-</footer>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
-
+<footer><span>SAM MORGAN® — CINEMATOGRAPHER</span><span>MADE TO MOVE YOU.</span><span>© 2026</span></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
-(async function startPortfolioScene() {
-  const canvas = document.getElementById("scene");
-
-  function showReadableFallback(error) {
-    console.error("3D scene fallback:", error);
-    document.body.classList.remove("js-ready");
-    document.querySelectorAll(".reveal").forEach((el) => {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-    });
-    if (canvas) canvas.style.display = "none";
+(async()=>{
+ const canvas=document.getElementById('scene');
+ try{
+  const THREE=await import('three');
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);
+  camera.position.set(0,0,15);
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+  scene.add(new THREE.AmbientLight(0xffffff,1.25));
+  const key=new THREE.DirectionalLight(0xffe5cc,3.2);key.position.set(4,7,8);scene.add(key);
+  const rim=new THREE.PointLight(0xff784f,55,30);rim.position.set(-5,2,4);scene.add(rim);
+  const cool=new THREE.PointLight(0x8bcfff,65,32);cool.position.set(5,-3,2);scene.add(cool);
+  const mat=(color,metalness=.4,roughness=.28)=>new THREE.MeshStandardMaterial({color,metalness,roughness,envMapIntensity:1.4});
+  const black=mat(0x17191f,.72,.26),body=mat(0x333944,.78,.24),silver=mat(0xc7cbd0,.9,.19),white=mat(0xe9e4db,.24,.3),orange=mat(0xff784f,.42,.26),rubber=mat(0x090b10,.05,.65);
+  const glass=new THREE.MeshPhysicalMaterial({color:0x82c9e8,metalness:.18,roughness:.08,transmission:.48,thickness:.6,clearcoat:1});
+  const glow=new THREE.MeshBasicMaterial({color:0xffbd8d});
+  function mesh(g,m,p,pos=[0,0,0],rot=[0,0,0]){const o=new THREE.Mesh(g,m);o.position.set(...pos);o.rotation.set(...rot);p.add(o);return o}
+  function box(p,s,m,pos,rot=[0,0,0]){return mesh(new THREE.BoxGeometry(...s),m,p,pos,rot)}
+  function cylinder(p,r1,r2,h,m,pos,rot=[0,0,0],seg=48){return mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m,p,pos,rot)}
+  function torus(p,r,t,m,pos,rot=[0,0,0]){return mesh(new THREE.TorusGeometry(r,t,14,64),m,p,pos,rot)}
+  function createCamera(){
+   const g=new THREE.Group();
+   box(g,[2.45,1.55,1.05],black,[0,0,0]);box(g,[2.18,1.3,.12],body,[0,0,.56]);box(g,[.8,.32,.7],silver,[-.2,.92,-.04]);
+   box(g,[.52,.22,.3],orange,[-.2,1.18,.04]);box(g,[.48,1.28,.9],body,[.96,-.02,0]);
+   cylinder(g,.76,.76,.42,black,[0,0,.72],[Math.PI/2,0,0]);cylinder(g,.66,.66,.3,silver,[0,0,.98],[Math.PI/2,0,0]);cylinder(g,.57,.57,.32,black,[0,0,1.2],[Math.PI/2,0,0]);cylinder(g,.45,.45,.22,body,[0,0,1.42],[Math.PI/2,0,0]);
+   mesh(new THREE.CircleGeometry(.37,48),glass,g,[0,0,1.54]);torus(g,.69,.035,silver,[0,0,1.02],[Math.PI/2,0,0]);torus(g,.55,.025,orange,[0,0,1.24],[Math.PI/2,0,0]);
+   cylinder(g,.18,.18,.12,orange,[.83,.86,-.08]);cylinder(g,.12,.12,.1,silver,[-.92,.82,-.1]);
+   for(let i=0;i<4;i++)box(g,[.055,.16,.04],silver,[.84,-.45+i*.22,.5]);
+   box(g,[.7,.12,.42],black,[-.1,-.84,-.08]);return g;
   }
-
-  try {
-    // Dynamic imports mean a CDN or module error is caught here instead of
-    // preventing the whole page script from running.
-    const THREE = await import("three");
-
-    let RoomEnvironment = null;
-    try {
-      const roomModule = await import("three/addons/environments/RoomEnvironment.js");
-      RoomEnvironment = roomModule.RoomEnvironment;
-    } catch (environmentError) {
-      console.warn("Using the built-in reflective environment.", environmentError);
-    }
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      40,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      100
-    );
-    camera.position.set(0, 0, 13.5);
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: "high-performance"
-    });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
-
-    // Prefer Three.js's studio environment. If that optional module is not
-    // available, create a small procedural environment so chrome still reflects light.
-    if (RoomEnvironment) {
-      try {
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const room = new RoomEnvironment();
-        scene.environment = pmrem.fromScene(room).texture;
-        if (room.dispose) room.dispose();
-        pmrem.dispose();
-      } catch (environmentBuildError) {
-        console.warn("Studio environment could not be built.", environmentBuildError);
-      }
-    }
-
-    if (!scene.environment) {
-      const width = 512;
-      const height = 256;
-      const pixels = new Uint8Array(width * height * 4);
-      function lightPanel(u, v, cx, cy, sx, sy) {
-        const dx = (u - cx) / sx;
-        const dy = (v - cy) / sy;
-        return Math.exp(-(dx * dx + dy * dy) * 2.2);
-      }
-      for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-          const u = x / width;
-          const v = y / height;
-          const panelA = lightPanel(u, v, 0.23, 0.34, 0.055, 0.22);
-          const panelB = lightPanel(u, v, 0.73, 0.46, 0.09, 0.045);
-          const panelC = lightPanel(u, v, 0.51, 0.18, 0.12, 0.035);
-          const i = (y * width + x) * 4;
-          const base = 15 + 22 * (1 - v);
-          const glow = 190 * panelA + 145 * panelB + 110 * panelC;
-          pixels[i] = Math.min(255, base + glow * 0.86);
-          pixels[i + 1] = Math.min(255, base + glow * 0.94);
-          pixels[i + 2] = Math.min(255, base + glow);
-          pixels[i + 3] = 255;
-        }
-      }
-      const envTexture = new THREE.DataTexture(
-        pixels, width, height, THREE.RGBAFormat
-      );
-      envTexture.mapping = THREE.EquirectangularReflectionMapping;
-      envTexture.colorSpace = THREE.SRGBColorSpace;
-      envTexture.needsUpdate = true;
-      scene.environment = envTexture;
-    }
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
-    keyLight.position.set(5, 8, 10);
-    scene.add(keyLight);
-
-    const blueLight = new THREE.PointLight(0x70dfff, 65, 35);
-    blueLight.position.set(-5, 2, 5);
-    scene.add(blueLight);
-
-    const rimLight = new THREE.PointLight(0xffffff, 75, 35);
-    rimLight.position.set(5, -3, -3);
-    scene.add(rimLight);
-
-    // The hero desk lamp casts a real 3D spotlight toward the headline.
-    const lampSpot = new THREE.SpotLight(0xf1f4ff, 115, 18, Math.PI / 5, 0.62, 1.15);
-    lampSpot.position.set(3.7, 3.5, 4.8);
-    lampSpot.target.position.set(-1.6, 0.45, 1.2);
-    scene.add(lampSpot, lampSpot.target);
-
-    const glass = new THREE.MeshPhysicalMaterial({
-      color: 0xcaf6ff,
-      metalness: 0.02,
-      roughness: 0.045,
-      transmission: 0.92,
-      thickness: 1.7,
-      ior: 1.42,
-      clearcoat: 1,
-      clearcoatRoughness: 0.035,
-      envMapIntensity: 2.0
-    });
-
-    const chrome = new THREE.MeshStandardMaterial({
-      color: 0xdde7ed,
-      metalness: 0.92,
-      roughness: 0.16,
-      envMapIntensity: 2.0
-    });
-
-    const darkChrome = new THREE.MeshStandardMaterial({
-      color: 0x354750,
-      metalness: 0.95,
-      roughness: 0.2,
-      envMapIntensity: 1.8
-    });
-
-    const crystal = new THREE.MeshPhysicalMaterial({
-      color: 0xa9eaff,
-      metalness: 0.12,
-      roughness: 0.05,
-      transmission: 0.86,
-      thickness: 2,
-      ior: 1.5,
-      clearcoat: 1,
-      envMapIntensity: 2
-    });
-
-    const innerGlow = new THREE.MeshBasicMaterial({
-      color: 0x9ceeff,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.27,
-      depthWrite: false
-    });
-
-    function makeGroup(name, desktopX) {
-      const group = new THREE.Group();
-      group.name = name;
-      group.userData.desktopX = desktopX;
-      group.position.set(window.innerWidth < 700 ? 0.15 : desktopX, -10, -1);
-      group.scale.setScalar(0.001);
-      scene.add(group);
-      return group;
-    }
-
-    function addMesh(geometry, material, parent, position, rotation, scale) {
-      const object = new THREE.Mesh(geometry, material);
-      object.position.set(position[0], position[1], position[2]);
-      object.rotation.set(rotation[0], rotation[1], rotation[2]);
-      object.scale.setScalar(scale || 1);
-      parent.add(object);
-      return object;
-    }
-
-    function addSphere(parent, size, position, material) {
-      const mainMaterial = material || glass;
-      addMesh(
-        new THREE.SphereGeometry(size, 64, 48),
-        mainMaterial,
-        parent,
-        position,
-        [0, 0, 0],
-        1
-      );
-      addMesh(
-        new THREE.IcosahedronGeometry(size * 0.73, 2),
-        innerGlow,
-        parent,
-        position,
-        [0, 0, 0],
-        1
-      );
-    }
-
-    function addTube(parent, length, radius, position, rotation) {
-      addMesh(
-        new THREE.CylinderGeometry(radius, radius, length, 48, 1, true),
-        chrome,
-        parent,
-        position,
-        rotation,
-        1
-      );
-      addMesh(
-        new THREE.TorusGeometry(radius * 1.05, 0.045, 12, 48),
-        chrome,
-        parent,
-        [position[0], position[1] + length / 2, position[2]],
-        rotation,
-        1
-      );
-      addMesh(
-        new THREE.TorusGeometry(radius * 1.05, 0.045, 12, 48),
-        chrome,
-        parent,
-        [position[0], position[1] - length / 2, position[2]],
-        rotation,
-        1
-      );
-    }
-
-    function addRing(parent, radius, tube, position, rotation, material) {
-      addMesh(
-        new THREE.TorusGeometry(radius, tube, 24, 100),
-        material || chrome,
-        parent,
-        position,
-        rotation,
-        1
-      );
-    }
-
-    function addCrystal(parent, size, position) {
-      addMesh(
-        new THREE.IcosahedronGeometry(size, 1),
-        crystal,
-        parent,
-        position,
-        [0.3, 0.2, 0.1],
-        1
-      );
-      addMesh(
-        new THREE.IcosahedronGeometry(size * 1.02, 1),
-        innerGlow,
-        parent,
-        position,
-        [0, 0, 0],
-        1
-      );
-    }
-
-    // Build recognizable, object-like sculptures rather than abstract planet forms.
-    // Monochrome sketch palette: porcelain highlights, graphite shadows and charcoal details.
-    const porcelain = new THREE.MeshStandardMaterial({
-      color: 0xd9dadd, metalness: 0.28, roughness: 0.3, envMapIntensity: 1.35
-    });
-    const brightWhite = new THREE.MeshStandardMaterial({
-      color: 0xf7f7f5, metalness: 0.16, roughness: 0.24, envMapIntensity: 1.25
-    });
-    const shadowWhite = new THREE.MeshStandardMaterial({
-      color: 0x73777d, metalness: 0.62, roughness: 0.32, envMapIntensity: 1.5
-    });
-    const graphite = new THREE.MeshStandardMaterial({
-      color: 0x24272c, metalness: 0.42, roughness: 0.3, envMapIntensity: 1.1
-    });
-    const softGlow = new THREE.MeshBasicMaterial({
-      color: 0xeafaff, transparent: true, opacity: 0.72
-    });
-
-    function addRocket(parent, size = 1) {
-      const rocket = new THREE.Group();
-      parent.add(rocket);
-      // Main fuselage and rounded nose cone.
-      addMesh(new THREE.CylinderGeometry(0.48*size, 0.48*size, 3.5*size, 48), porcelain, rocket, [0, 0, 0], [0,0,0], 1);
-      addMesh(new THREE.ConeGeometry(0.48*size, 1.18*size, 48), brightWhite, rocket, [0, 2.28*size, 0], [0,0,0], 1);
-      addMesh(new THREE.CylinderGeometry(0.51*size, 0.51*size, 0.18*size, 48), shadowWhite, rocket, [0, -1.72*size, 0], [0,0,0], 1);
-      // Three swept fins make the silhouette read clearly as a rocket.
-      for (let i=0; i<3; i++) {
-        const fin = new THREE.Shape();
-        fin.moveTo(0, -0.2*size);
-        fin.lineTo(0.22*size, -1.18*size);
-        fin.lineTo(0.92*size, -1.55*size);
-        fin.lineTo(0.72*size, -0.15*size);
-        fin.closePath();
-        const finMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(fin, {depth:0.12*size, bevelEnabled:true, bevelSegments:2, steps:1, bevelSize:0.035*size, bevelThickness:0.035*size}), brightWhite);
-        const angle = i * Math.PI * 2 / 3;
-        finMesh.position.set(0, 0, 0);
-        finMesh.rotation.y = angle;
-        finMesh.position.x = Math.sin(angle) * 0.36*size;
-        finMesh.position.z = Math.cos(angle) * 0.36*size;
-        rocket.add(finMesh);
-      }
-      // Small dark-rimmed porthole and engine bell.
-      addMesh(new THREE.CylinderGeometry(0.19*size,0.19*size,0.09*size,40), shadowWhite, rocket, [0,0.72*size,0.455*size], [Math.PI/2,0,0], 1);
-      addMesh(new THREE.CircleGeometry(0.135*size,40), softGlow, rocket, [0,0.72*size,0.51*size], [0,0,0], 1);
-      addMesh(new THREE.CylinderGeometry(0.28*size,0.43*size,0.48*size,40,1,true), shadowWhite, rocket, [0,-2.0*size,0], [0,0,0], 1);
-      addMesh(new THREE.ConeGeometry(0.29*size,0.95*size,40), softGlow, rocket, [0,-2.68*size,0], [Math.PI,0,0], 1);
-      return rocket;
-    }
-
-    function addCamera(parent) {
-      const camera = new THREE.Group(); parent.add(camera);
-      // Detailed mirrorless camera: sculpted body, grip, controls and multi-ring lens.
-      addMesh(new THREE.BoxGeometry(2.55,1.72,1.12), graphite,camera,[0,0,0],[0,0,0],1);
-      addMesh(new THREE.BoxGeometry(2.28,1.42,0.12),porcelain,camera,[0,0,0.59],[0,0,0],1);
-      addMesh(new THREE.BoxGeometry(.92,.35,.82),shadowWhite,camera,[-.28,1,-.02],[0,0,0],1);
-      addMesh(new THREE.BoxGeometry(.58,.18,.24),brightWhite,camera,[-.28,1.23,.08],[0,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.73,.73,.38,64),shadowWhite,camera,[0,0,.78],[Math.PI/2,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.64,.64,.32,64),brightWhite,camera,[0,0,1.02],[Math.PI/2,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.55,.55,.32,64),graphite,camera,[0,0,1.25],[Math.PI/2,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.43,.43,.25,64),shadowWhite,camera,[0,0,1.48],[Math.PI/2,0,0],1);
-      addMesh(new THREE.CircleGeometry(.36,64),softGlow,camera,[0,0,1.615],[0,0,0],1);
-      addMesh(new THREE.CircleGeometry(.22,48),graphite,camera,[0,0,1.62],[0,0,0],1);
-      for(let i=0;i<3;i++) addRing(camera,.69-i*.12,.025,[0,0,.98+i*.2],[Math.PI/2,0,0],porcelain);
-      addMesh(new THREE.BoxGeometry(.48,1.42,.98),shadowWhite,camera,[1.02,-.02,-.02],[0,0,0],1);
-      for(let row=0;row<5;row++) for(let col=0;col<2;col++) addMesh(new THREE.BoxGeometry(.035,.16,.035),graphite,camera,[.86+col*.12,-.53+row*.22,.49],[0,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.2,.2,.13,32),porcelain,camera,[.82,.93,-.05],[0,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.13,.13,.1,32),graphite,camera,[-.95,.92,-.12],[0,0,0],1);
-      addMesh(new THREE.BoxGeometry(.42,.24,.22),graphite,camera,[-.28,1.43,-.02],[0,0,0],1);
-      for(let i=0;i<3;i++) addMesh(new THREE.CylinderGeometry(.065,.065,.08,20),porcelain,camera,[-.88+i*.2,-.45,.57],[Math.PI/2,0,0],1);
-      addMesh(new THREE.CircleGeometry(.07,24),softGlow,camera,[.88,.56,.58],[0,0,0],1);
-      return camera;
-    }
-
-    function addSatellite(parent) {
-      const satellite = new THREE.Group(); parent.add(satellite);
-      // Instrument bus, solar-cell arrays, high-gain dish and antenna boom.
-      addMesh(new THREE.BoxGeometry(1.25,1.12,1.12),graphite,satellite,[0,0,0],[.2,.35,.1],1);
-      addMesh(new THREE.BoxGeometry(1.12,.98,.98),porcelain,satellite,[0,0,.08],[.2,.35,.1],1);
-      addMesh(new THREE.CylinderGeometry(.38,.38,.16,40),shadowWhite,satellite,[0,0,.65],[Math.PI/2,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.22,.22,.18,32),brightWhite,satellite,[0,0,.78],[Math.PI/2,0,0],1);
-      for(const side of [-1,1]){
-        addMesh(new THREE.BoxGeometry(1.95,.12,1.42),graphite,satellite,[side*1.68,0,0],[0,0,0],1);
-        addMesh(new THREE.BoxGeometry(1.82,.07,1.28),brightWhite,satellite,[side*1.68,.075,0],[0,0,0],1);
-        for(let col=0;col<6;col++) for(let row=0;row<4;row++)
-          addMesh(new THREE.BoxGeometry(.275,.018,.285),shadowWhite,satellite,[side*(.93+col*.30),.12,-.47+row*.31],[0,0,0],1);
-        addMesh(new THREE.CylinderGeometry(.09,.09,.5,20),porcelain,satellite,[side*.72,0,0],[0,0,Math.PI/2],1);
-        addMesh(new THREE.CylinderGeometry(.055,.055,.45,16),shadowWhite,satellite,[side*2.75,0,0],[0,0,Math.PI/2],1);
-      }
-      addMesh(new THREE.SphereGeometry(.76,48,32,0,Math.PI*2,0,Math.PI/2),brightWhite,satellite,[0,-.98,.3],[Math.PI/2,0,0],1);
-      addRing(satellite,.75,.045,[0,-.98,.3],[Math.PI/2,0,0],shadowWhite);
-      addMesh(new THREE.CylinderGeometry(.035,.035,.82,12),shadowWhite,satellite,[0,-.5,.3],[0,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.035,.035,1.35,16),shadowWhite,satellite,[0,1.12,0],[0,0,0],1);
-      addMesh(new THREE.SphereGeometry(.2,24,20),brightWhite,satellite,[0,1.86,0],[0,0,0],1);
-      for(let i=0;i<4;i++) addMesh(new THREE.BoxGeometry(.1,.1,.1),shadowWhite,satellite,[-.42+i*.28,.57,.57],[0,0,0],1);
-      return satellite;
-    }
-
-    function addAirplane(parent) {
-      const plane = new THREE.Group(); parent.add(plane);
-      // Detailed passenger jet with swept wings, twin turbofans and cockpit windows.
-      addMesh(new THREE.CylinderGeometry(.23,.3,4.9,48),porcelain,plane,[0,0,0],[Math.PI/2,0,0],1);
-      addMesh(new THREE.ConeGeometry(.23,.95,48),brightWhite,plane,[0,0,2.87],[Math.PI/2,0,0],1);
-      addMesh(new THREE.ConeGeometry(.3,.62,48),shadowWhite,plane,[0,0,-2.73],[-Math.PI/2,0,0],1);
-      addMesh(new THREE.BoxGeometry(4.65,.14,1.35),brightWhite,plane,[0,-.03,.05],[0,0,.12],1);
-      addMesh(new THREE.BoxGeometry(1.72,.12,.7),porcelain,plane,[0,.02,-2.03],[0,0,.08],1);
-      addMesh(new THREE.BoxGeometry(.14,.92,.88),brightWhite,plane,[0,.42,-2.14],[0,0,0],1);
-      for(const side of [-1,1]){
-        addMesh(new THREE.CylinderGeometry(.27,.32,.92,40),shadowWhite,plane,[side*1.08,-.34,-.35],[Math.PI/2,0,0],1);
-        addMesh(new THREE.CylinderGeometry(.235,.235,.035,40),graphite,plane,[side*1.08,-.34,.13],[Math.PI/2,0,0],1);
-        addRing(plane,.25,.035,[side*1.08,-.34,.15],[Math.PI/2,0,0],porcelain);
-        addMesh(new THREE.CylinderGeometry(.1,.1,.08,24),brightWhite,plane,[side*1.08,-.34,-.83],[Math.PI/2,0,0],1);
-        addMesh(new THREE.BoxGeometry(.12,.48,.5),porcelain,plane,[side*2.27,.18,.12],[0,0,side*.08],1);
-        addMesh(new THREE.BoxGeometry(1.25,.025,.035),shadowWhite,plane,[side*1.55,.06,-.22],[0,0,0],1);
-      }
-      for(let i=0;i<4;i++) addMesh(new THREE.BoxGeometry(.09,.055,.16),graphite,plane,[-.12+i*.08,.16,2.35],[0,0,0],1);
-      for(let row=0;row<9;row++) for(const side of [-1,1])
-        addMesh(new THREE.SphereGeometry(.035,12,10),graphite,plane,[side*.235,.11,1.65-row*.32],[0,0,0],1);
-      return plane;
-    }
-
-    function addDeskLamp(parent) {
-      const lamp = new THREE.Group(); parent.add(lamp);
-      addMesh(new THREE.CylinderGeometry(.85,.95,.16,48),shadowWhite,lamp,[0,-1.7,0],[0,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.11,.11,1.8,24),porcelain,lamp,[0,-.8,0],[0,0,0],1);
-      addMesh(new THREE.SphereGeometry(.16,24,18),shadowWhite,lamp,[0,.15,0],[0,0,0],1);
-      addMesh(new THREE.CylinderGeometry(.1,.1,1.5,24),porcelain,lamp,[.55,.7,0],[0,0,-.72],1);
-      addMesh(new THREE.ConeGeometry(.9,.85,48,1,true),brightWhite,lamp,[1.05,1.25,0],[0,0,-.7],1);
-      addMesh(new THREE.CircleGeometry(.72,48),softGlow,lamp,[1.34,.98,0],[0,0,0],1);
-      const beam = new THREE.Mesh(new THREE.ConeGeometry(1.05,3.8,48,1,true),
-        new THREE.MeshBasicMaterial({color:0xeaf1ff,transparent:true,opacity:.085,side:THREE.DoubleSide,depthWrite:false}));
-      beam.position.set(.35,-.25,.12); beam.rotation.z=Math.PI/2+.52; lamp.add(beam);
-      return lamp;
-    }
-
-    // A rocket and lit desk lamp share the hero. Later sections introduce
-    // an aircraft, a laterally gliding satellite and a camera.
-    const hero = makeGroup("hero", 0.85);
-    const heroRocket = addRocket(hero, 0.86);
-    heroRocket.position.set(-3.25,-1.45,0.65);
-    heroRocket.rotation.set(0.08,0.12,-0.19);
-
-    const heroLamp = addDeskLamp(hero);
-    heroLamp.position.set(3.35,1.95,0.45);
-    heroLamp.scale.setScalar(0.82);
-    heroLamp.rotation.set(0.04,0.12,-0.24);
-
-    const about = makeGroup("about", 0.95);
-    const aboutPlane = addAirplane(about);
-    aboutPlane.rotation.set(0.12,-0.18,-0.12);
-
-    const work = makeGroup("work", 0.8);
-    const workSatellite = addSatellite(work);
-    workSatellite.rotation.set(0.16,0.12,-0.08);
-
-    const skills = makeGroup("skills", 0.9);
-    const skillsCamera = addCamera(skills);
-    skillsCamera.rotation.set(0.08,-0.14,-0.08);
-
-    const contact = makeGroup("contact", 0.85);
-    const contactRocket = addRocket(contact, 0.9);
-    contactRocket.rotation.set(0.1,-0.12,0.16);
-
-    const sculptures = [hero, about, work, skills, contact];
-    const sections = Array.from(document.querySelectorAll("[data-scene]"));
-
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-    const smooth = (edgeA, edgeB, value) => {
-      const t = clamp((value - edgeA) / (edgeB - edgeA), 0, 1);
-      return t * t * (3 - 2 * t);
-    };
-
-    // Scroll progress makes every sculpture rise from below, grow toward the
-    // viewer, hold beside the text, then travel upward out of the scene.
-    function updateSculptures() {
-      const viewportHeight = window.innerHeight;
-      const mobile = window.innerWidth < 700;
-      sections.forEach((section, index) => {
-        const object = sculptures[index];
-        const bounds = section.getBoundingClientRect();
-        const progress = clamp(
-          (viewportHeight - bounds.top) / (viewportHeight + bounds.height),
-          0,
-          1
-        );
-
-        const entering = smooth(0.02, 0.34, progress);
-        const leaving = smooth(0.68, 0.99, progress);
-        const scale = (0.045 + entering * 1.34) * (1 - leaving * 0.95);
-
-        const drift = Math.sin(progress * Math.PI) * 0.22;
-        object.position.x = (mobile ? 0.15 : object.userData.desktopX) + drift;
-        object.position.y = -10 * (1 - entering) + 11 * leaving;
-        object.position.z = -2 + entering * 1.2 - leaving * 1.5;
-        object.scale.setScalar(scale * (mobile ? 0.78 : 1));
-
-        // Restrained, object-specific movement: gentle banking and tilting,
-        // never a continuous 360-degree spin.
-        if (index === 0) {
-          const flight = Math.sin(progress * Math.PI * 2.4);
-          heroRocket.position.x = -3.25 + flight * 1.35;
-          heroRocket.position.y = -1.45 + Math.cos(progress * Math.PI * 2.0) * 0.62;
-          heroRocket.position.z = 0.65 + Math.sin(progress * Math.PI * 3.0) * 0.3;
-          heroRocket.rotation.x = 0.08 + Math.sin(progress * Math.PI * 2.0) * 0.18;
-          heroRocket.rotation.y = 0.12 + Math.cos(progress * Math.PI * 2.3) * 0.24;
-          heroRocket.rotation.z = -0.19 + Math.sin(progress * Math.PI * 2.1) * 0.17;
-          heroLamp.rotation.x = 0.04 + Math.sin(progress * Math.PI) * 0.035;
-          heroLamp.rotation.y = 0.12 + Math.sin(progress * Math.PI) * 0.07;
-          heroLamp.rotation.z = -0.24 + Math.sin(progress * Math.PI) * 0.045;
-          const lampGlow = smooth(0.08,0.28,progress) * (1 - smooth(0.66,0.94,progress));
-          document.documentElement.style.setProperty("--lamp-glow", String(lampGlow));
-          heroLamp.position.x = 3.35 + Math.sin(progress * Math.PI) * 0.12;
-        } else if (index === 1) {
-          aboutPlane.rotation.x = 0.12 + Math.sin(progress * Math.PI * 2.1) * 0.22;
-          aboutPlane.rotation.y = -0.18 + Math.cos(progress * Math.PI * 1.7) * 0.28;
-          aboutPlane.rotation.z = -0.12 + Math.sin(progress * Math.PI * 2.0) * 0.2;
-          aboutPlane.position.x = Math.sin(progress * Math.PI * 2.0) * 0.8;
-          aboutPlane.position.y = Math.cos(progress * Math.PI * 2.0) * 0.24;
-        } else if (index === 2) {
-          // Satellite glides from left to right across its section.
-          object.position.x = (mobile ? 0 : -2.1 + progress * 4.2);
-          workSatellite.rotation.x = 0.16 + Math.sin(progress * Math.PI * 2.0) * 0.12;
-          workSatellite.rotation.y = 0.12 + Math.sin(progress * Math.PI * 1.8) * 0.22;
-          workSatellite.rotation.z = -0.08 + Math.cos(progress * Math.PI * 2.0) * 0.09;
-        } else if (index === 3) {
-          skillsCamera.rotation.x = 0.08 + Math.sin(progress * Math.PI * 2.0) * 0.11;
-          skillsCamera.rotation.y = -0.14 + Math.sin(progress * Math.PI * 1.7) * 0.18;
-          skillsCamera.rotation.z = -0.08 + Math.cos(progress * Math.PI * 2.0) * 0.09;
-        } else {
-          contactRocket.rotation.x = 0.1 + Math.sin(progress * Math.PI * 2.0) * 0.17;
-          contactRocket.rotation.y = -0.12 + Math.cos(progress * Math.PI * 2.0) * 0.2;
-          contactRocket.rotation.z = 0.16 + Math.sin(progress * Math.PI * 2.2) * 0.14;
-          contactRocket.position.x = Math.sin(progress * Math.PI * 2.0) * 0.75;
-        }
-      });
-    }
-
-    // Mouse movement gently changes the camera perspective.
-    let pointerX = 0;
-    let pointerY = 0;
-    let cameraX = 0;
-    let cameraY = 0;
-
-    window.addEventListener("pointermove", (event) => {
-      pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
-      pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
-      const glow = document.getElementById("glow");
-      if (glow) {
-        glow.style.left = event.clientX + "px";
-        glow.style.top = event.clientY + "px";
-      }
-    }, { passive: true });
-
-    // Subtle particle field adds depth without competing with the sculptures.
-    const particleCount = window.innerWidth < 700 ? 130 : 300;
-    const particlePositions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      particlePositions[i * 3] = (Math.random() - 0.5) * 35;
-      particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 35;
-      particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 20 - 5;
-    }
-    const particleGeometry = new THREE.BufferGeometry();
-    particleGeometry.setAttribute(
-      "position",
-      new THREE.BufferAttribute(particlePositions, 3)
-    );
-    const particles = new THREE.Points(
-      particleGeometry,
-      new THREE.PointsMaterial({
-        color: 0xb4dce8,
-        size: 0.02,
-        transparent: true,
-        opacity: 0.5
-      })
-    );
-    scene.add(particles);
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
-
-      cameraX += (pointerX * 0.38 - cameraX) * 0.035;
-      cameraY += (pointerY * 0.26 - cameraY) * 0.035;
-      camera.position.x = cameraX;
-      camera.position.y = -cameraY;
-      camera.lookAt(0, 0, 0);
-
-      blueLight.position.x = Math.sin(elapsed * 0.5) * 6;
-      blueLight.position.y = Math.cos(elapsed * 0.4) * 3;
-      // Keep the spotlight attached to the hero lamp as its group rises.
-      lampSpot.position.set(hero.position.x + 3.7, hero.position.y + 3.5, 4.8);
-      lampSpot.target.position.set(hero.position.x - 1.6, hero.position.y + 0.45, 1.2);
-      const heroVisible = hero.position.y > -5 && hero.position.y < 7;
-      lampSpot.intensity = heroVisible ? 115 : 0;
-      particles.rotation.y = elapsed * 0.006;
-      particles.rotation.x = Math.sin(elapsed * 0.1) * 0.025;
-
-      updateSculptures();
-      renderer.render(scene, camera);
-    }
-
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      updateSculptures();
-    });
-
-    animate();
-
-    // Content is visible by default; reveal effects are progressive enhancement only.
-    if ("IntersectionObserver" in window) {
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-
-      document.querySelectorAll(".reveal").forEach((element) => {
-        revealObserver.observe(element);
-      });
-    }
-  } catch (error) {
-    showReadableFallback(error);
+  function createLens(){
+   const g=new THREE.Group();cylinder(g,.66,.72,1.55,black,[0,0,0],[Math.PI/2,0,0]);cylinder(g,.72,.72,.18,silver,[0,0,.65],[Math.PI/2,0,0]);cylinder(g,.61,.61,.24,body,[0,0,.82],[Math.PI/2,0,0]);cylinder(g,.5,.5,.18,black,[0,0,.98],[Math.PI/2,0,0]);mesh(new THREE.CircleGeometry(.43,48),glass,g,[0,0,1.08]);torus(g,.68,.055,orange,[0,0,.76],[Math.PI/2,0,0]);for(let i=0;i<9;i++)torus(g,.66,.012,silver,[0,0,-.58+i*.13],[Math.PI/2,0,0]);return g;
   }
+  function createClapper(){
+   const g=new THREE.Group();box(g,[2.2,1.45,.16],black,[0,-.08,0]);box(g,[2.08,.3,.19],white,[0,.62,0]);for(let i=0;i<6;i++)box(g,[.34,.32,.22],i%2?black:orange,[-.86+i*.35,.62,.02],[0,0,-.42]);box(g,[.13,.15,.1],orange,[-.72,.08,.1]);box(g,[.13,.15,.1],silver,[-.32,.08,.1]);box(g,[.13,.15,.1],silver,[.08,.08,.1]);box(g,[.13,.15,.1],orange,[.48,.08,.1]);return g;
+  }
+  function createMonitor(){
+   const g=new THREE.Group();box(g,[2.1,1.35,.25],black,[0,0,0]);box(g,[1.86,1.1,.06],body,[0,0,.16]);mesh(new THREE.PlaneGeometry(1.72,.94),new THREE.MeshBasicMaterial({color:0x263e4b}),g,[0,0,.2]);mesh(new THREE.PlaneGeometry(1.35,.58),new THREE.MeshBasicMaterial({color:0x9b6449}),g,[0,0,.21]);box(g,[.34,.17,.18],orange,[0,-.78,0]);box(g,[.18,.18,.2],silver,[-.72,-.78,0]);return g;
+  }
+  function createDrone(){
+   const g=new THREE.Group();box(g,[1.05,.3,.72],body,[0,0,0]);mesh(new THREE.SphereGeometry(.22,32,24),black,g,[0,-.18,.18]);mesh(new THREE.SphereGeometry(.13,24,18),glass,g,[0,-.18,.34]);
+   for(const s of [-1,1])for(const t of [-1,1]){const x=s*.88,y=t*.56;mesh(new THREE.CylinderGeometry(.07,.07,.85,24),silver,g,[x/2,y/2,.03],[0,0,Math.atan2(y,x)]);cylinder(g,.28,.28,.08,black,[x,y,.08]);torus(g,.28,.018,orange,[x,y,.13]);}
+   return g;
+  }
+  function createReel(){
+   const g=new THREE.Group();cylinder(g,.95,.95,.28,black,[0,0,0],[Math.PI/2,0,0]);torus(g,.82,.07,silver,[0,0,.17]);torus(g,.25,.05,orange,[0,0,.2]);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;mesh(new THREE.CircleGeometry(.19,32),body,g,[Math.cos(a)*.49,Math.sin(a)*.49,.18]);}cylinder(g,.2,.2,.38,silver,[0,0,.22],[Math.PI/2,0,0]);return g;
+  }
+  const specs=[
+   {id:'home',x:4.2,y:.1,z:0,scale:1.05,make:createCamera,phase:0},
+   {id:'about',x:-4.4,y:.2,z:-.8,scale:1.05,make:createLens,phase:1.4},
+   {id:'work',x:4.2,y:0,z:-.2,scale:1.0,make:createClapper,phase:2.2},
+   {id:'approach',x:-4.2,y:0,z:0,scale:1.05,make:createMonitor,phase:3.1},
+   {id:'contact',x:3.8,y:0,z:-.4,scale:1.05,make:createDrone,phase:4.2}
+  ];
+  const groups=specs.map(s=>{const g=s.make();g.scale.setScalar(s.scale);scene.add(g);s.group=g;return s});
+  const extra=createReel();extra.scale.setScalar(.68);scene.add(extra);
+  const particlesN=180,positions=new Float32Array(particlesN*3);for(let i=0;i<particlesN;i++){positions[i*3]=(Math.random()-.5)*26;positions[i*3+1]=(Math.random()-.5)*20;positions[i*3+2]=-4-Math.random()*10}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(positions,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf3c7a4,size:.025,transparent:true,opacity:.62}));scene.add(dust);
+  const sections=[...document.querySelectorAll('[data-scene]')];let px=0,py=0,cx=0,cy=0,scrollY=0;
+  window.addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*.8;py=(e.clientY/innerHeight-.5)*.55;const a=document.getElementById('ambient');a.style.left=e.clientX+'px';a.style.top=e.clientY+'px'},{passive:true});
+  window.addEventListener('scroll',()=>{scrollY=window.scrollY},{passive:true});
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function update(){
+   const vh=innerHeight;
+   groups.forEach((s,i)=>{
+    const sec=document.getElementById(s.id),r=sec.getBoundingClientRect(),progress=clamp((vh-r.top)/(vh+r.height),0,1);
+    const visible=Math.sin(progress*Math.PI);
+    const side=innerWidth<760?(i%2? -2.2:2.2):s.x;
+    const flight=Math.sin(progress*Math.PI*2+s.phase);
+    s.group.position.x=side+flight*.75;
+    s.group.position.y=(vh/2-r.top-r.height/2)/vh*7.2+Math.sin(progress*Math.PI*3+s.phase)*.55;
+    s.group.position.z=s.z+Math.sin(progress*Math.PI*2+s.phase)*.8;
+    const fade=clamp(visible*2.8,0,1);
+    s.group.scale.setScalar(s.scale*(innerWidth<760?.64:1)*fade);
+    s.group.rotation.x=.14+Math.sin(progress*Math.PI*2+s.phase)*.22;
+    s.group.rotation.y=.28+Math.cos(progress*Math.PI*2+s.phase)*.3;
+    s.group.rotation.z=Math.sin(progress*Math.PI*2+s.phase)*.18;
+   });
+   const reelProgress=(scrollY/(document.body.scrollHeight-vh||1));
+   extra.position.set(Math.sin(reelProgress*Math.PI*7)*4.4,Math.cos(reelProgress*Math.PI*5)*2.5,1.1);
+   extra.rotation.set(.35+Math.sin(reelProgress*8)*.2,reelProgress*2,.25+Math.cos(reelProgress*6)*.25);
+   extra.scale.setScalar(.62*(innerWidth<760?.6:1));
+  }
+  const clock=new THREE.Clock();
+  function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();cx+=(px-cx)*.035;cy+=(py-cy)*.035;camera.position.x=cx;camera.position.y=-cy;camera.lookAt(0,0,0);rim.position.x=Math.sin(t*.45)*5;cool.position.y=Math.cos(t*.38)*3;dust.rotation.y=t*.012;update();renderer.render(scene,camera)}
+  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7))});
+  animate();
+ }catch(e){console.error('3D scene unavailable; portfolio content remains visible.',e);canvas.style.display='none'}
 })();
 </script>
 </body>
