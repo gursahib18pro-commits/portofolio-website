@@ -227,16 +227,7 @@ footer {
   font-family:"DM Mono",monospace;
   font-size:9px;color:#777;letter-spacing:1px;
 }
-.reveal {
-  opacity:1;
-  transform:none;
-}
-.js-ready .reveal {
-  opacity:0;
-  transform:translateY(35px);
-  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
-}
-.js-ready .reveal.visible {opacity:1;transform:translateY(0)}
+.reveal { opacity:1; transform:none; }
 @media(max-width:700px) {
   nav {padding:20px 6%}
   .nav-links {gap:14px;font-size:8px}
@@ -383,324 +374,437 @@ footer {
   }
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
 <script type="module">
-import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+(async function startPortfolioScene() {
+  const canvas = document.getElementById("scene");
 
-const gsap = window.gsap;
-const ScrollTrigger = window.ScrollTrigger;
-if (!gsap || !ScrollTrigger) {
-  throw new Error("GSAP or ScrollTrigger did not load.");
-}
-gsap.registerPlugin(ScrollTrigger);
-
-try {
-
-const canvas = document.querySelector("#scene");
-const scene = new THREE.Scene();
-scene.background = null;
-
-const camera = new THREE.PerspectiveCamera(
-  38, window.innerWidth/window.innerHeight, .1, 100
-);
-camera.position.set(0,0,13.5);
-
-const renderer = new THREE.WebGLRenderer({
-  canvas, antialias:true, alpha:true, powerPreference:"high-performance"
-});
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-const environment = new RoomEnvironment();
-scene.environment = pmrem.fromScene(environment).texture;
-environment.dispose();
-pmrem.dispose();
-
-scene.add(new THREE.AmbientLight(0xffffff,.65));
-
-const keyLight = new THREE.DirectionalLight(0xffffff,3.5);
-keyLight.position.set(5,8,10);
-scene.add(keyLight);
-
-const blueLight = new THREE.PointLight(0x70dfff,80,30);
-blueLight.position.set(-5,2,5);
-scene.add(blueLight);
-
-const rimLight = new THREE.PointLight(0xffffff,90,35);
-rimLight.position.set(5,-3,-3);
-scene.add(rimLight);
-
-const glass = new THREE.MeshPhysicalMaterial({
-  color:0xcaf6ff,
-  metalness:0,
-  roughness:.035,
-  transmission:1,
-  thickness:1.7,
-  ior:1.42,
-  clearcoat:1,
-  clearcoatRoughness:.03,
-  envMapIntensity:2.2
-});
-const chrome = new THREE.MeshStandardMaterial({
-  color:0xdde7ed,metalness:1,roughness:.13,envMapIntensity:2
-});
-const darkChrome = new THREE.MeshStandardMaterial({
-  color:0x25343c,metalness:1,roughness:.2,envMapIntensity:2
-});
-const crystal = new THREE.MeshPhysicalMaterial({
-  color:0xa9eaff,metalness:.12,roughness:.04,
-  transmission:.88,thickness:2,ior:1.5,
-  clearcoat:1,envMapIntensity:2
-});
-const innerGlow = new THREE.MeshBasicMaterial({
-  color:0x9ceeff,wireframe:true,transparent:true,opacity:.28
-});
-
-function group(name,x=3.2) {
-  const g = new THREE.Group();
-  g.name=name;
-  // Keep the sculptures beside the content on desktop and in-frame on phones.
-  const responsiveX = window.innerWidth < 700 ? Math.min(x,1.45) : x;
-  g.position.set(responsiveX,-10,-1);
-  g.scale.setScalar(.001);
-  scene.add(g);
-  return g;
-}
-
-function mesh(geometry,material,parent,position=[0,0,0],rotation=[0,0,0],scale=1) {
-  const m = new THREE.Mesh(geometry,material);
-  m.position.set(...position);
-  m.rotation.set(...rotation);
-  m.scale.setScalar(scale);
-  parent.add(m);
-  return m;
-}
-
-function addSphere(g, size=1, pos=[0,0,0], material=glass) {
-  const outer=mesh(new THREE.SphereGeometry(size,64,48),material,g,pos);
-  const inner=mesh(new THREE.IcosahedronGeometry(size*.72,2),innerGlow,g,pos);
-  return [outer,inner];
-}
-
-function addTube(g,length=5,radius=.24,pos=[0,0,0],rotation=[0,0,0]) {
-  const tube=mesh(
-    new THREE.CylinderGeometry(radius,radius,length,48,1,true),
-    chrome,g,pos,rotation
-  );
-  const ring1=mesh(new THREE.TorusGeometry(radius*1.04,.045,12,48),chrome,g,[pos[0],pos[1]+length/2,pos[2]],rotation);
-  const ring2=mesh(new THREE.TorusGeometry(radius*1.04,.045,12,48),chrome,g,[pos[0],pos[1]-length/2,pos[2]],rotation);
-  return [tube,ring1,ring2];
-}
-
-function addRing(g,r=1.5,t=.12,pos=[0,0,0],rotation=[0,0,0],material=chrome) {
-  return mesh(new THREE.TorusGeometry(r,t,24,100),material,g,pos,rotation);
-}
-
-function addCrystal(g,size=1.5,pos=[0,0,0]) {
-  const shape=mesh(new THREE.IcosahedronGeometry(size,1),crystal,g,pos,[.3,.2,.1]);
-  const wire=mesh(new THREE.IcosahedronGeometry(size*1.02,1),innerGlow,g,pos);
-  return [shape,wire];
-}
-
-// HERO: oversized glass sphere, chrome orbit and flying tube
-const hero=group("hero",3.8);
-addSphere(hero,1.65,[0,0,0]);
-addRing(hero,2.25,.055,[0,0,0],[.7,.2,.45]);
-addRing(hero,1.95,.035,[0,0,0],[1.1,.7,.1],darkChrome);
-addTube(hero,4.8,.16,[-1.8,-.6,-.8],[0,0,.9]);
-addCrystal(hero,.55,[1.8,1.5,.4]);
-
-// ABOUT: a giant crystal with rotating orbit rings
-const about=group("about",3.9);
-addCrystal(about,2.1,[0,0,0]);
-addRing(about,2.8,.09,[0,0,0],[1.2,.2,.7]);
-addRing(about,2.45,.045,[0,0,0],[.3,1.1,.3],darkChrome);
-addSphere(about,.5,[-2,1,.5]);
-addSphere(about,.35,[1.8,-1.7,.8],crystal);
-
-// WORK: long chrome tubes and a giant glass cube
-const work=group("work",3.5);
-mesh(new THREE.BoxGeometry(2.5,2.5,2.5),glass,work,[0,0,0],[.4,.6,.2]);
-mesh(new THREE.BoxGeometry(2.62,2.62,2.62),innerGlow,work,[0,0,0],[.4,.6,.2]);
-addTube(work,6,.22,[-2.2,0,-.8],[0,0,.9]);
-addTube(work,5,.12,[2.1,1.2,.3],[.4,0,-.7]);
-addRing(work,1.7,.1,[0,0,1.6],[1,.2,.5]);
-
-// SKILLS: multiple floating spheres and a central chrome torus
-const skills=group("skills",3.7);
-addSphere(skills,1.25,[0,0,0]);
-addSphere(skills,.55,[-1.9,1.3,.3],crystal);
-addSphere(skills,.42,[1.9,-1.4,.5]);
-addRing(skills,2.0,.13,[0,0,0],[.8,.5,.3]);
-addRing(skills,1.65,.055,[0,0,0],[1.3,.1,.8],darkChrome);
-addTube(skills,4,.12,[0,-2.3,-.5],[0,0,.4]);
-
-// CONTACT: a large futuristic glass capsule
-const contact=group("contact",3.5);
-addSphere(contact,1.5,[0,0,0]);
-addTube(contact,5,.36,[0,0,-.2],[0,0,Math.PI/2]);
-addRing(contact,1.9,.08,[0,0,0],[.5,.8,.2]);
-addCrystal(contact,.65,[1.7,1.6,.5]);
-
-const groups=[hero,about,work,skills,contact];
-const sections=[...document.querySelectorAll("[data-scene]")];
-
-function setupEntrance(object,element,index) {
-  const baseX = object.position.x;
-  const mobileScale = window.innerWidth < 700 ? .82 : 1;
-
-  // One timeline owns each sculpture: rise in, approach, settle, then leave upward.
-  gsap.set(object,{
-    x:baseX,y:-10,z:-2,scale:.06,
-    rotation:{x:-1.1,y:1.4,z:-.8}
-  });
-
-  const tl=gsap.timeline({
-    scrollTrigger:{
-      trigger:element,
-      start:"top 92%",
-      end:"bottom 8%",
-      scrub:.9,
-      invalidateOnRefresh:true
-    }
-  });
-
-  tl.to(object,{
-    x:baseX,y:0,z:0,scale:1.04*mobileScale,
-    rotation:{x:.35,y:.9,z:.18},
-    duration:.42,ease:"power2.out"
-  },0);
-
-  tl.to(object,{
-    scale:1.2*mobileScale,
-    rotation:{x:.9,y:2,z:.6},
-    duration:.18,ease:"none"
-  },.42);
-
-  tl.to(object,{
-    scale:1.02*mobileScale,
-    rotation:{x:.2,y:Math.PI*2,z:.08},
-    duration:.15,ease:"power1.out"
-  },.60);
-
-  tl.to(object,{
-    y:11,z:-2,scale:.06,
-    rotation:{x:2,y:4,z:2},
-    duration:.35,ease:"power2.in"
-  },.65);
-
-  return tl;
-}
-
-sections.forEach((section,index)=>{
-  setupEntrance(groups[index],section,index);
-});
-
-// The scroll timeline controls each sculpture's rotation so it never
-// fights a second, continuous animation.
-
-// Pointer-based camera parallax.
-let pointerX=0,pointerY=0;
-let targetX=0,targetY=0;
-
-window.addEventListener("pointermove",event=>{
-  pointerX=(event.clientX/window.innerWidth-.5)*2;
-  pointerY=(event.clientY/window.innerHeight-.5)*2;
-});
-
-const glow=document.querySelector("#glow");
-window.addEventListener("pointermove",event=>{
-  glow.style.left=event.clientX+"px";
-  glow.style.top=event.clientY+"px";
-});
-
-// Fine particle field.
-const particleCount=window.innerWidth<700?180:420;
-const positions=new Float32Array(particleCount*3);
-for(let i=0;i<particleCount;i++){
-  positions[i*3]=(Math.random()-.5)*35;
-  positions[i*3+1]=(Math.random()-.5)*35;
-  positions[i*3+2]=(Math.random()-.5)*20-5;
-}
-const particleGeometry=new THREE.BufferGeometry();
-particleGeometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
-const particleMaterial=new THREE.PointsMaterial({
-  color:0xb4dce8,size:.018,transparent:true,opacity:.55
-});
-const particles=new THREE.Points(particleGeometry,particleMaterial);
-scene.add(particles);
-
-const clock=new THREE.Clock();
-function animate(){
-  requestAnimationFrame(animate);
-  const elapsed=clock.getElapsedTime();
-
-  targetX+=(pointerX*.42-targetX)*.035;
-  targetY+=(pointerY*.3-targetY)*.035;
-
-  camera.position.x=targetX;
-  camera.position.y=-targetY;
-  camera.lookAt(0,0,0);
-
-  blueLight.position.x=Math.sin(elapsed*.5)*6;
-  blueLight.position.y=Math.cos(elapsed*.4)*3;
-
-  particles.rotation.y=elapsed*.006;
-  particles.rotation.x=Math.sin(elapsed*.1)*.025;
-
-  renderer.render(scene,camera);
-}
-animate();
-
-// Reveal text progressively, but never leave content hidden if an observer is unavailable.
-const revealElements=[...document.querySelectorAll(".reveal")];
-if ("IntersectionObserver" in window) {
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+  function showReadableFallback(error) {
+    console.error("3D scene fallback:", error);
+    document.body.classList.remove("js-ready");
+    document.querySelectorAll(".reveal").forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
     });
-  },{threshold:.08,rootMargin:"0px 0px -5% 0px"});
+    if (canvas) canvas.style.display = "none";
+  }
 
-  revealElements.forEach(el=>observer.observe(el));
-  document.body.classList.add("js-ready");
+  try {
+    // Dynamic imports mean a CDN or module error is caught here instead of
+    // preventing the whole page script from running.
+    const THREE = await import("three");
 
-  // Safety net for browsers/extensions that prevent observer callbacks.
-  window.setTimeout(()=>{
-    revealElements.forEach(el=>el.classList.add("visible"));
-  },2600);
-} else {
-  revealElements.forEach(el=>el.classList.add("visible"));
-}
+    let RoomEnvironment = null;
+    try {
+      const roomModule = await import("three/addons/environments/RoomEnvironment.js");
+      RoomEnvironment = roomModule.RoomEnvironment;
+    } catch (environmentError) {
+      console.warn("Using the built-in reflective environment.", environmentError);
+    }
 
-// Resize handling.
-window.addEventListener("resize",()=>{
-  camera.aspect=window.innerWidth/window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
-  ScrollTrigger.refresh();
-});
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      40,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 0, 13.5);
 
-// Refresh after fonts and layout settle.
-window.addEventListener("load",()=>ScrollTrigger.refresh());
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance"
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
 
-} catch(error) {
-  // Progressive enhancement: readable content remains available if WebGL/CDNs fail.
-  console.error("3D portfolio scene could not start:",error);
-  document.body.classList.remove("js-ready");
-  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
-  const failedCanvas=document.getElementById("scene");
-  if (failedCanvas) failedCanvas.style.display="none";
-}
+    // Prefer Three.js's studio environment. If that optional module is not
+    // available, create a small procedural environment so chrome still reflects light.
+    if (RoomEnvironment) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const room = new RoomEnvironment();
+        scene.environment = pmrem.fromScene(room).texture;
+        if (room.dispose) room.dispose();
+        pmrem.dispose();
+      } catch (environmentBuildError) {
+        console.warn("Studio environment could not be built.", environmentBuildError);
+      }
+    }
+
+    if (!scene.environment) {
+      const width = 512;
+      const height = 256;
+      const pixels = new Uint8Array(width * height * 4);
+      function lightPanel(u, v, cx, cy, sx, sy) {
+        const dx = (u - cx) / sx;
+        const dy = (v - cy) / sy;
+        return Math.exp(-(dx * dx + dy * dy) * 2.2);
+      }
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const u = x / width;
+          const v = y / height;
+          const panelA = lightPanel(u, v, 0.23, 0.34, 0.055, 0.22);
+          const panelB = lightPanel(u, v, 0.73, 0.46, 0.09, 0.045);
+          const panelC = lightPanel(u, v, 0.51, 0.18, 0.12, 0.035);
+          const i = (y * width + x) * 4;
+          const base = 15 + 22 * (1 - v);
+          const glow = 190 * panelA + 145 * panelB + 110 * panelC;
+          pixels[i] = Math.min(255, base + glow * 0.86);
+          pixels[i + 1] = Math.min(255, base + glow * 0.94);
+          pixels[i + 2] = Math.min(255, base + glow);
+          pixels[i + 3] = 255;
+        }
+      }
+      const envTexture = new THREE.DataTexture(
+        pixels, width, height, THREE.RGBAFormat
+      );
+      envTexture.mapping = THREE.EquirectangularReflectionMapping;
+      envTexture.colorSpace = THREE.SRGBColorSpace;
+      envTexture.needsUpdate = true;
+      scene.environment = envTexture;
+    }
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(5, 8, 10);
+    scene.add(keyLight);
+
+    const blueLight = new THREE.PointLight(0x70dfff, 65, 35);
+    blueLight.position.set(-5, 2, 5);
+    scene.add(blueLight);
+
+    const rimLight = new THREE.PointLight(0xffffff, 75, 35);
+    rimLight.position.set(5, -3, -3);
+    scene.add(rimLight);
+
+    const glass = new THREE.MeshPhysicalMaterial({
+      color: 0xcaf6ff,
+      metalness: 0.02,
+      roughness: 0.045,
+      transmission: 0.92,
+      thickness: 1.7,
+      ior: 1.42,
+      clearcoat: 1,
+      clearcoatRoughness: 0.035,
+      envMapIntensity: 2.0
+    });
+
+    const chrome = new THREE.MeshStandardMaterial({
+      color: 0xdde7ed,
+      metalness: 0.92,
+      roughness: 0.16,
+      envMapIntensity: 2.0
+    });
+
+    const darkChrome = new THREE.MeshStandardMaterial({
+      color: 0x354750,
+      metalness: 0.95,
+      roughness: 0.2,
+      envMapIntensity: 1.8
+    });
+
+    const crystal = new THREE.MeshPhysicalMaterial({
+      color: 0xa9eaff,
+      metalness: 0.12,
+      roughness: 0.05,
+      transmission: 0.86,
+      thickness: 2,
+      ior: 1.5,
+      clearcoat: 1,
+      envMapIntensity: 2
+    });
+
+    const innerGlow = new THREE.MeshBasicMaterial({
+      color: 0x9ceeff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.27,
+      depthWrite: false
+    });
+
+    function makeGroup(name, desktopX) {
+      const group = new THREE.Group();
+      group.name = name;
+      group.userData.desktopX = desktopX;
+      group.position.set(window.innerWidth < 700 ? 0.9 : desktopX, -10, -1);
+      group.scale.setScalar(0.001);
+      scene.add(group);
+      return group;
+    }
+
+    function addMesh(geometry, material, parent, position, rotation, scale) {
+      const object = new THREE.Mesh(geometry, material);
+      object.position.set(position[0], position[1], position[2]);
+      object.rotation.set(rotation[0], rotation[1], rotation[2]);
+      object.scale.setScalar(scale || 1);
+      parent.add(object);
+      return object;
+    }
+
+    function addSphere(parent, size, position, material) {
+      const mainMaterial = material || glass;
+      addMesh(
+        new THREE.SphereGeometry(size, 64, 48),
+        mainMaterial,
+        parent,
+        position,
+        [0, 0, 0],
+        1
+      );
+      addMesh(
+        new THREE.IcosahedronGeometry(size * 0.73, 2),
+        innerGlow,
+        parent,
+        position,
+        [0, 0, 0],
+        1
+      );
+    }
+
+    function addTube(parent, length, radius, position, rotation) {
+      addMesh(
+        new THREE.CylinderGeometry(radius, radius, length, 48, 1, true),
+        chrome,
+        parent,
+        position,
+        rotation,
+        1
+      );
+      addMesh(
+        new THREE.TorusGeometry(radius * 1.05, 0.045, 12, 48),
+        chrome,
+        parent,
+        [position[0], position[1] + length / 2, position[2]],
+        rotation,
+        1
+      );
+      addMesh(
+        new THREE.TorusGeometry(radius * 1.05, 0.045, 12, 48),
+        chrome,
+        parent,
+        [position[0], position[1] - length / 2, position[2]],
+        rotation,
+        1
+      );
+    }
+
+    function addRing(parent, radius, tube, position, rotation, material) {
+      addMesh(
+        new THREE.TorusGeometry(radius, tube, 24, 100),
+        material || chrome,
+        parent,
+        position,
+        rotation,
+        1
+      );
+    }
+
+    function addCrystal(parent, size, position) {
+      addMesh(
+        new THREE.IcosahedronGeometry(size, 1),
+        crystal,
+        parent,
+        position,
+        [0.3, 0.2, 0.1],
+        1
+      );
+      addMesh(
+        new THREE.IcosahedronGeometry(size * 1.02, 1),
+        innerGlow,
+        parent,
+        position,
+        [0, 0, 0],
+        1
+      );
+    }
+
+    // Each section gets its own real 3D sculpture.
+    const hero = makeGroup("hero", 3.55);
+    addSphere(hero, 1.65, [0, 0, 0]);
+    addRing(hero, 2.25, 0.055, [0, 0, 0], [0.7, 0.2, 0.45]);
+    addRing(hero, 1.95, 0.035, [0, 0, 0], [1.1, 0.7, 0.1], darkChrome);
+    addTube(hero, 4.8, 0.16, [-1.8, -0.6, -0.8], [0, 0, 0.9]);
+    addCrystal(hero, 0.55, [1.8, 1.5, 0.4]);
+
+    const about = makeGroup("about", 3.65);
+    addCrystal(about, 2.1, [0, 0, 0]);
+    addRing(about, 2.8, 0.09, [0, 0, 0], [1.2, 0.2, 0.7]);
+    addRing(about, 2.45, 0.045, [0, 0, 0], [0.3, 1.1, 0.3], darkChrome);
+    addSphere(about, 0.5, [-2, 1, 0.5]);
+    addSphere(about, 0.35, [1.8, -1.7, 0.8], crystal);
+
+    const work = makeGroup("work", 3.45);
+    addMesh(
+      new THREE.BoxGeometry(2.5, 2.5, 2.5),
+      glass,
+      work,
+      [0, 0, 0],
+      [0.4, 0.6, 0.2],
+      1
+    );
+    addMesh(
+      new THREE.BoxGeometry(2.62, 2.62, 2.62),
+      innerGlow,
+      work,
+      [0, 0, 0],
+      [0.4, 0.6, 0.2],
+      1
+    );
+    addTube(work, 6, 0.22, [-2.2, 0, -0.8], [0, 0, 0.9]);
+    addTube(work, 5, 0.12, [2.1, 1.2, 0.3], [0.4, 0, -0.7]);
+    addRing(work, 1.7, 0.1, [0, 0, 1.6], [1, 0.2, 0.5]);
+
+    const skills = makeGroup("skills", 3.55);
+    addSphere(skills, 1.25, [0, 0, 0]);
+    addSphere(skills, 0.55, [-1.9, 1.3, 0.3], crystal);
+    addSphere(skills, 0.42, [1.9, -1.4, 0.5]);
+    addRing(skills, 2, 0.13, [0, 0, 0], [0.8, 0.5, 0.3]);
+    addRing(skills, 1.65, 0.055, [0, 0, 0], [1.3, 0.1, 0.8], darkChrome);
+    addTube(skills, 4, 0.12, [0, -2.3, -0.5], [0, 0, 0.4]);
+
+    const contact = makeGroup("contact", 3.35);
+    addSphere(contact, 1.5, [0, 0, 0]);
+    addTube(contact, 5, 0.36, [0, 0, -0.2], [0, 0, Math.PI / 2]);
+    addRing(contact, 1.9, 0.08, [0, 0, 0], [0.5, 0.8, 0.2]);
+    addCrystal(contact, 0.65, [1.7, 1.6, 0.5]);
+
+    const sculptures = [hero, about, work, skills, contact];
+    const sections = Array.from(document.querySelectorAll("[data-scene]"));
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const smooth = (edgeA, edgeB, value) => {
+      const t = clamp((value - edgeA) / (edgeB - edgeA), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+
+    // Scroll progress makes every sculpture rise from below, grow toward the
+    // viewer, hold beside the text, then travel upward out of the scene.
+    function updateSculptures() {
+      const viewportHeight = window.innerHeight;
+      const mobile = window.innerWidth < 700;
+      sections.forEach((section, index) => {
+        const object = sculptures[index];
+        const bounds = section.getBoundingClientRect();
+        const progress = clamp(
+          (viewportHeight - bounds.top) / (viewportHeight + bounds.height),
+          0,
+          1
+        );
+
+        const entering = smooth(0.02, 0.34, progress);
+        const leaving = smooth(0.68, 0.99, progress);
+        const scale = (0.045 + entering * 1.02) * (1 - leaving * 0.95);
+
+        object.position.x = (mobile ? 0.85 : object.userData.desktopX)
+          + Math.sin(progress * Math.PI * 2 + index) * 0.18;
+        object.position.y = -10 * (1 - entering) + 11 * leaving;
+        object.position.z = -2 + entering * 1.2 - leaving * 1.5;
+        object.scale.setScalar(scale * (mobile ? 0.72 : 1));
+        object.rotation.set(
+          -1.1 + progress * 3.1,
+          0.7 + progress * 3.5 + index * 0.22,
+          -0.8 + progress * 2.6
+        );
+      });
+    }
+
+    // Mouse movement gently changes the camera perspective.
+    let pointerX = 0;
+    let pointerY = 0;
+    let cameraX = 0;
+    let cameraY = 0;
+
+    window.addEventListener("pointermove", (event) => {
+      pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
+      pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+      const glow = document.getElementById("glow");
+      if (glow) {
+        glow.style.left = event.clientX + "px";
+        glow.style.top = event.clientY + "px";
+      }
+    }, { passive: true });
+
+    // Subtle particle field adds depth without competing with the sculptures.
+    const particleCount = window.innerWidth < 700 ? 130 : 300;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      particlePositions[i * 3] = (Math.random() - 0.5) * 35;
+      particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 35;
+      particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 20 - 5;
+    }
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(particlePositions, 3)
+    );
+    const particles = new THREE.Points(
+      particleGeometry,
+      new THREE.PointsMaterial({
+        color: 0xb4dce8,
+        size: 0.02,
+        transparent: true,
+        opacity: 0.5
+      })
+    );
+    scene.add(particles);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      cameraX += (pointerX * 0.38 - cameraX) * 0.035;
+      cameraY += (pointerY * 0.26 - cameraY) * 0.035;
+      camera.position.x = cameraX;
+      camera.position.y = -cameraY;
+      camera.lookAt(0, 0, 0);
+
+      blueLight.position.x = Math.sin(elapsed * 0.5) * 6;
+      blueLight.position.y = Math.cos(elapsed * 0.4) * 3;
+      particles.rotation.y = elapsed * 0.006;
+      particles.rotation.x = Math.sin(elapsed * 0.1) * 0.025;
+
+      updateSculptures();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+      updateSculptures();
+    });
+
+    animate();
+
+    // Content is visible by default; reveal effects are progressive enhancement only.
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        revealObserver.observe(element);
+      });
+    }
+  } catch (error) {
+    showReadableFallback(error);
+  }
+})();
 </script>
 </body>
 </html>
