@@ -2,371 +2,670 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal student portfolio">
-  <title>Alex Morgan | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050507">
+<title>BEYOND® — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #090b10;
-      --surface: #11151d;
-      --text: #f4f5f7;
-      --muted: #9299a8;
-      --accent: #9b8cff;
-      --border: rgba(255,255,255,.09);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.7;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(9,11,16,.88);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a:hover { color: white; }
-
-    .hero {
-      min-height: 590px;
-      display: flex;
-      align-items: center;
-      padding: 90px 0;
-      background:
-        radial-gradient(ellipse at 80% 30%, rgba(155,140,255,.13), transparent 45%);
-    }
-
-    .tag {
-      display: inline-block;
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 30px;
-      color: #c4baff;
-      font-size: 13px;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(45px, 7vw, 76px);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      max-width: 760px;
-    }
-
-    h1 span { color: var(--accent); }
-
-    .hero p {
-      max-width: 570px;
-      color: var(--muted);
-      margin: 24px 0 32px;
-      font-size: 17px;
-    }
-
-    .buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-
-    .btn {
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-block;
-      transition: .2s;
-    }
-
-    .primary { background: var(--accent); color: #10101a; }
-    .secondary { border: 1px solid var(--border); }
-    .btn:hover { transform: translateY(-3px); }
-
-    section { padding: 85px 0; }
-
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 34px;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 35px;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 27px;
-    }
-
-    .card h3 { margin-bottom: 12px; font-size: 19px; }
-    .card p { color: var(--muted); font-size: 15px; }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .skill {
-      padding: 10px 17px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: #d5d1ff;
-      font-size: 14px;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .project-number {
-      color: var(--accent);
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .project-link {
-      display: inline-block;
-      margin-top: 18px;
-      color: #c4baff;
-      font-size: 14px;
-    }
-
-    .contact-box {
-      text-align: center;
-      background: linear-gradient(135deg, #17152a, #11151d);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 55px 25px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      margin: 12px 0 25px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media(max-width: 650px) {
-      .nav-links { gap: 12px; font-size: 12px; }
-      .about-grid, .projects { grid-template-columns: 1fr; }
-      .hero { min-height: 510px; }
-      h1 { letter-spacing: -2px; }
-      section { padding: 65px 0; }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+<style>
+:root {
+  --bg:#050507;
+  --white:#f4f3ef;
+  --muted:#88888f;
+  --line:rgba(255,255,255,.14);
+  --cyan:#a5f3ff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:auto;background:var(--bg)}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Manrope,sans-serif;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+#scene {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+}
+.noise {
+  position:fixed;
+  inset:0;
+  z-index:8;
+  pointer-events:none;
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+.cursor-glow {
+  position:fixed;
+  width:300px;height:300px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(120,220,255,.055),transparent 70%);
+  pointer-events:none;
+  z-index:1;
+  transform:translate(-50%,-50%);
+}
+nav {
+  position:fixed;
+  top:0;left:0;width:100%;
+  padding:25px 5.5%;
+  display:flex;align-items:center;justify-content:space-between;
+  z-index:20;
+  mix-blend-mode:difference;
+}
+.logo {
+  font-size:19px;font-weight:800;letter-spacing:-1.5px;
+}
+.logo span {color:var(--cyan)}
+.nav-links {
+  display:flex;gap:34px;
+  font-family:"DM Mono",monospace;
+  font-size:10px;text-transform:uppercase;letter-spacing:1.5px;
+}
+.nav-links a {opacity:.7;transition:.3s}
+.nav-links a:hover {opacity:1;color:var(--cyan)}
+.nav-right {
+  font-family:"DM Mono",monospace;
+  font-size:10px;letter-spacing:1px;color:#c5c5ca;
+}
+main {position:relative;z-index:3}
+section {
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:120px 10%;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.055);
+}
+.hero {
+  min-height:100svh;
+  padding-top:150px;
+}
+.hero-content {position:relative;z-index:4;max-width:850px}
+.eyebrow {
+  display:flex;align-items:center;gap:12px;
+  font-family:"DM Mono",monospace;
+  text-transform:uppercase;
+  font-size:10px;letter-spacing:2px;color:#aaaab1;
+  margin-bottom:35px;
+}
+.eyebrow:before {
+  content:"";width:27px;height:1px;background:var(--cyan);
+}
+h1 {
+  font-size:clamp(76px,13.5vw,190px);
+  line-height:.79;
+  letter-spacing:-.105em;
+  font-weight:600;
+}
+h1 .outline {
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.7);
+}
+.hero-bottom {
+  margin-top:65px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  max-width:760px;
+}
+.hero-bottom p {
+  max-width:310px;
+  color:#a1a1a8;
+  font-size:13px;line-height:1.9;
+}
+.scroll-indicator {
+  font-family:"DM Mono",monospace;
+  font-size:9px;letter-spacing:2px;color:#aaa;
+  display:flex;align-items:center;gap:14px;
+}
+.scroll-line {
+  width:65px;height:1px;background:#555;
+  position:relative;overflow:hidden;
+}
+.scroll-line:after {
+  content:"";position:absolute;left:-50%;width:50%;height:100%;
+  background:var(--cyan);animation:lineMove 1.8s infinite;
+}
+@keyframes lineMove {to{left:110%}}
+.section-inner {width:100%;position:relative;z-index:4}
+.section-top {
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:55px;
+}
+.section-number {
+  font-family:"DM Mono",monospace;
+  color:#777;font-size:10px;letter-spacing:2px;
+}
+h2 {
+  font-size:clamp(48px,8vw,112px);
+  line-height:.92;letter-spacing:-.085em;font-weight:500;
+  max-width:800px;
+}
+h2 em {font-style:normal;color:transparent;-webkit-text-stroke:1px #888}
+.section-description {
+  color:#a2a2a8;font-size:14px;line-height:1.9;
+  max-width:350px;margin-top:35px;
+}
+.about-layout {
+  display:grid;grid-template-columns:1fr 1fr;gap:10%;
+  align-items:end;
+}
+.about-note {
+  font-size:clamp(20px,2.6vw,34px);
+  line-height:1.4;letter-spacing:-1.5px;
+  max-width:460px;
+}
+.about-note span {color:#777}
+.work-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  margin-top:45px;
+}
+.project {
+  min-height:230px;
+  padding:28px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:border-color .4s,background .4s,transform .4s;
+}
+.project:hover {
+  border-color:rgba(165,243,255,.5);
+  background:rgba(165,243,255,.035);
+  transform:translateY(-5px);
+}
+.project-top {
+  display:flex;justify-content:space-between;
+  font-family:"DM Mono",monospace;font-size:10px;color:#888;
+}
+.project h3 {font-size:clamp(24px,3vw,38px);letter-spacing:-2px;font-weight:500}
+.project p {font-size:11px;color:#888;margin-top:8px}
+.project-arrow {font-size:23px;color:var(--cyan)}
+.skills-list {
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:55px;
+  max-width:760px;
+}
+.skill {
+  border:1px solid var(--line);
+  border-radius:100px;
+  padding:15px 22px;
+  font-size:12px;color:#c9c9ce;
+  background:rgba(255,255,255,.025);
+  transition:.3s;
+}
+.skill:hover {border-color:var(--cyan);color:var(--cyan)}
+.contact {
+  min-height:100svh;
+  text-align:center;
+  justify-content:center;
+}
+.contact .section-inner {display:flex;flex-direction:column;align-items:center}
+.contact h2 {font-size:clamp(65px,12vw,155px);max-width:1000px}
+.contact h2 span {color:transparent;-webkit-text-stroke:1px #aaa}
+.contact-text {
+  color:#999;font-size:13px;line-height:1.8;
+  max-width:330px;margin:35px auto;
+}
+.contact-link {
+  display:inline-flex;align-items:center;gap:22px;
+  border:1px solid rgba(255,255,255,.4);
+  padding:18px 26px;border-radius:100px;
+  font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  transition:.3s;
+}
+.contact-link:hover {background:var(--white);color:#050507}
+footer {
+  position:relative;z-index:4;
+  padding:25px 5.5%;
+  display:flex;justify-content:space-between;
+  font-family:"DM Mono",monospace;
+  font-size:9px;color:#777;letter-spacing:1px;
+}
+.reveal {
+  opacity:0;transform:translateY(35px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.visible {opacity:1;transform:translateY(0)}
+@media(max-width:700px) {
+  nav {padding:20px 6%}
+  .nav-links {gap:14px;font-size:8px}
+  .nav-right {display:none}
+  section {padding:110px 7%}
+  .hero {padding-top:140px}
+  .hero-bottom {align-items:flex-start;gap:35px;flex-direction:column}
+  .about-layout {grid-template-columns:1fr;gap:45px}
+  .work-grid {grid-template-columns:1fr}
+  .project {min-height:190px}
+  .section-top {margin-bottom:35px}
+  .section-description {font-size:12px}
+  .cursor-glow {display:none}
+  footer {gap:20px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
 </head>
 
 <body>
+<canvas id="scene"></canvas>
+<div class="noise"></div>
+<div class="cursor-glow" id="glow"></div>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#">ALEX<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<nav>
+  <a class="logo" href="#home">BEYOND<span>®</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
   </div>
-</header>
+  <div class="nav-right">AVAILABLE FOR PROJECTS ↗</div>
+</nav>
 
 <main>
-  <section class="hero">
-    <div class="container reveal">
-      <span class="tag">✦ Student Portfolio · 2026</span>
-      <h1>Hi, I'm Alex.<br>I love to <span>learn & create.</span></h1>
-      <p>
-        I'm a curious student passionate about technology,
-        creativity and discovering new ideas. Welcome to my
-        personal portfolio.
-      </p>
-      <div class="buttons">
-        <a href="#projects" class="btn primary">Explore my work ↗</a>
-        <a href="#contact" class="btn secondary">Contact me</a>
+<section class="hero" id="home" data-scene="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Independent creative portfolio · 2026</div>
+    <h1>THINK<br><span class="outline">BEYOND.</span></h1>
+    <div class="hero-bottom">
+      <p>Exploring the intersection of design, technology and imagination. Building digital experiences that refuse to be ordinary.</p>
+      <div class="scroll-indicator">
+        SCROLL TO EXPLORE <span class="scroll-line"></span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="about">
-    <div class="container reveal">
-      <h2 class="section-title">About Me.</h2>
-      <p class="section-subtitle">A little introduction about myself.</p>
-
-      <div class="about-grid">
-        <div class="card">
-          <h3>Who am I?</h3>
-          <p>
-            I'm Alex Morgan, a student who enjoys learning,
-            exploring technology and working on creative projects.
-            I believe every new experience is an opportunity to grow.
-          </p>
-        </div>
-        <div class="card">
-          <h3>My Education</h3>
-          <p>
-            School: Your School Name<br>
-            Class: 10th Grade<br>
-            Location: Your City, India<br>
-            Graduation: 2027
-          </p>
-        </div>
+<section id="about" data-scene="about">
+  <div class="section-inner">
+    <div class="section-top">
+      <div class="eyebrow">01 / The perspective</div>
+      <div class="section-number">ABOUT — 001</div>
+    </div>
+    <div class="about-layout">
+      <div>
+        <h2 class="reveal">NOT HERE<br>TO BE <em>ORDINARY.</em></h2>
+        <p class="section-description reveal">Curiosity is the starting point. Every idea is an opportunity to create something unexpected, meaningful and memorable.</p>
+      </div>
+      <div class="about-note reveal">
+        I believe the future belongs to people who <span>imagine differently, experiment boldly and build fearlessly.</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="skills">
-    <div class="container reveal">
-      <h2 class="section-title">My Skills.</h2>
-      <p class="section-subtitle">Things I enjoy learning and practising.</p>
-
-      <div class="skills">
-        <span class="skill">HTML</span>
-        <span class="skill">CSS</span>
-        <span class="skill">Communication</span>
-        <span class="skill">Creativity</span>
-        <span class="skill">Problem Solving</span>
-        <span class="skill">Teamwork</span>
-      </div>
+<section id="work" data-scene="work">
+  <div class="section-inner">
+    <div class="section-top">
+      <div class="eyebrow">02 / Selected explorations</div>
+      <div class="section-number">WORK — 002</div>
     </div>
-  </section>
-
-  <section id="projects">
-    <div class="container reveal">
-      <h2 class="section-title">Selected Projects.</h2>
-      <p class="section-subtitle">A few things I've worked on.</p>
-
-      <div class="projects">
-        <div class="card">
-          <div class="project-number">PROJECT 01</div>
-          <h3>My First Website</h3>
-          <p>A personal website built to explore web design and development.</p>
-          <a class="project-link" href="#contact">Learn more ↗</a>
-        </div>
-
-        <div class="card">
-          <div class="project-number">PROJECT 02</div>
-          <h3>Creative Ideas</h3>
-          <p>A collection of ideas and experiments developed during my learning journey.</p>
-          <a class="project-link" href="#contact">Learn more ↗</a>
-        </div>
-      </div>
+    <h2 class="reveal">IDEAS INTO<br><em>EXPERIENCE.</em></h2>
+    <div class="work-grid">
+      <a class="project reveal" href="#contact">
+        <div class="project-top"><span>01 / DIGITAL</span><span>2026</span></div>
+        <div><h3>Digital Worlds</h3><p>Immersive web experiences & creative direction</p></div>
+        <div class="project-arrow">↗</div>
+      </a>
+      <a class="project reveal" href="#contact">
+        <div class="project-top"><span>02 / CONCEPT</span><span>2026</span></div>
+        <div><h3>Future Objects</h3><p>Experimental product concepts & visual design</p></div>
+        <div class="project-arrow">↗</div>
+      </a>
+      <a class="project reveal" href="#contact">
+        <div class="project-top"><span>03 / INTERACTIVE</span><span>2026</span></div>
+        <div><h3>Motion Studies</h3><p>Movement, interaction & digital storytelling</p></div>
+        <div class="project-arrow">↗</div>
+      </a>
+      <a class="project reveal" href="#contact">
+        <div class="project-top"><span>04 / EXPERIMENT</span><span>2026</span></div>
+        <div><h3>New Dimensions</h3><p>3D forms, materials & visual exploration</p></div>
+        <div class="project-arrow">↗</div>
+      </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <div class="container reveal">
-      <div class="contact-box">
-        <h2 class="section-title">Let's Connect.</h2>
-        <p>Have an interesting opportunity or idea? Feel free to reach out.</p>
-        <a href="mailto:student@example.com" class="btn primary">Email Me ↗</a>
-      </div>
+<section id="skills" data-scene="skills">
+  <div class="section-inner">
+    <div class="section-top">
+      <div class="eyebrow">03 / The toolkit</div>
+      <div class="section-number">SKILLS — 003</div>
     </div>
-  </section>
+    <h2 class="reveal">BUILT WITH<br><em>CURIOSITY.</em></h2>
+    <p class="section-description reveal">A growing toolkit for turning ambitious ideas into real digital experiences.</p>
+    <div class="skills-list reveal">
+      <span class="skill">Creative Direction</span>
+      <span class="skill">Web Design</span>
+      <span class="skill">3D Experiments</span>
+      <span class="skill">HTML & CSS</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">Motion Design</span>
+      <span class="skill">Visual Thinking</span>
+      <span class="skill">Prototyping</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-scene="contact">
+  <div class="section-inner">
+    <div class="eyebrow">04 / Start something</div>
+    <h2 class="reveal">LET'S MAKE<br><span>IT MATTER.</span></h2>
+    <p class="contact-text reveal">Have an idea that deserves to exist? Let's turn imagination into something real.</p>
+    <a class="contact-link reveal" href="mailto:hello@example.com">Start a conversation <span>↗</span></a>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="container">
-    © 2026 Alex Morgan. Built with curiosity and creativity.
-  </div>
+  <span>BEYOND® — CREATIVE PORTFOLIO</span>
+  <span>DESIGNED TO EXPLORE THE UNEXPECTED</span>
+  <span>© 2026</span>
 </footer>
 
-<script>
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js";
+import gsap from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js";
+import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js";
 
-  document.querySelectorAll('.reveal').forEach(element => {
-    observer.observe(element);
+gsap.registerPlugin(ScrollTrigger);
+
+const canvas = document.querySelector("#scene");
+const scene = new THREE.Scene();
+scene.background = null;
+
+const camera = new THREE.PerspectiveCamera(
+  38, window.innerWidth/window.innerHeight, .1, 100
+);
+camera.position.set(0,0,15);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias:true, alpha:true, powerPreference:"high-performance"
+});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const environment = new RoomEnvironment();
+scene.environment = pmrem.fromScene(environment).texture;
+environment.dispose();
+pmrem.dispose();
+
+scene.add(new THREE.AmbientLight(0xffffff,.65));
+
+const keyLight = new THREE.DirectionalLight(0xffffff,3.5);
+keyLight.position.set(5,8,10);
+scene.add(keyLight);
+
+const blueLight = new THREE.PointLight(0x70dfff,80,30);
+blueLight.position.set(-5,2,5);
+scene.add(blueLight);
+
+const rimLight = new THREE.PointLight(0xffffff,90,35);
+rimLight.position.set(5,-3,-3);
+scene.add(rimLight);
+
+const glass = new THREE.MeshPhysicalMaterial({
+  color:0xcaf6ff,
+  metalness:0,
+  roughness:.035,
+  transmission:1,
+  thickness:1.7,
+  ior:1.42,
+  clearcoat:1,
+  clearcoatRoughness:.03,
+  envMapIntensity:2.2
+});
+const chrome = new THREE.MeshStandardMaterial({
+  color:0xdde7ed,metalness:1,roughness:.13,envMapIntensity:2
+});
+const darkChrome = new THREE.MeshStandardMaterial({
+  color:0x25343c,metalness:1,roughness:.2,envMapIntensity:2
+});
+const crystal = new THREE.MeshPhysicalMaterial({
+  color:0xa9eaff,metalness:.12,roughness:.04,
+  transmission:.88,thickness:2,ior:1.5,
+  clearcoat:1,envMapIntensity:2
+});
+const innerGlow = new THREE.MeshBasicMaterial({
+  color:0x9ceeff,wireframe:true,transparent:true,opacity:.28
+});
+
+function group(name,x=3.5) {
+  const g = new THREE.Group();
+  g.name=name;
+  g.position.set(x,-12,0);
+  g.scale.setScalar(.001);
+  scene.add(g);
+  return g;
+}
+
+function mesh(geometry,material,parent,position=[0,0,0],rotation=[0,0,0],scale=1) {
+  const m = new THREE.Mesh(geometry,material);
+  m.position.set(...position);
+  m.rotation.set(...rotation);
+  m.scale.setScalar(scale);
+  parent.add(m);
+  return m;
+}
+
+function addSphere(g, size=1, pos=[0,0,0], material=glass) {
+  const outer=mesh(new THREE.SphereGeometry(size,64,48),material,g,pos);
+  const inner=mesh(new THREE.IcosahedronGeometry(size*.72,2),innerGlow,g,pos);
+  return [outer,inner];
+}
+
+function addTube(g,length=5,radius=.24,pos=[0,0,0],rotation=[0,0,0]) {
+  const tube=mesh(
+    new THREE.CylinderGeometry(radius,radius,length,48,1,true),
+    chrome,g,pos,rotation
+  );
+  const ring1=mesh(new THREE.TorusGeometry(radius*1.04,.045,12,48),chrome,g,[pos[0],pos[1]+length/2,pos[2]],rotation);
+  const ring2=mesh(new THREE.TorusGeometry(radius*1.04,.045,12,48),chrome,g,[pos[0],pos[1]-length/2,pos[2]],rotation);
+  return [tube,ring1,ring2];
+}
+
+function addRing(g,r=1.5,t=.12,pos=[0,0,0],rotation=[0,0,0],material=chrome) {
+  return mesh(new THREE.TorusGeometry(r,t,24,100),material,g,pos,rotation);
+}
+
+function addCrystal(g,size=1.5,pos=[0,0,0]) {
+  const shape=mesh(new THREE.IcosahedronGeometry(size,1),crystal,g,pos,[.3,.2,.1]);
+  const wire=mesh(new THREE.IcosahedronGeometry(size*1.02,1),innerGlow,g,pos);
+  return [shape,wire];
+}
+
+// HERO: oversized glass sphere, chrome orbit and flying tube
+const hero=group("hero",3.8);
+addSphere(hero,1.65,[0,0,0]);
+addRing(hero,2.25,.055,[0,0,0],[.7,.2,.45]);
+addRing(hero,1.95,.035,[0,0,0],[1.1,.7,.1],darkChrome);
+addTube(hero,4.8,.16,[-1.8,-.6,-.8],[0,0,.9]);
+addCrystal(hero,.55,[1.8,1.5,.4]);
+
+// ABOUT: a giant crystal with rotating orbit rings
+const about=group("about",3.9);
+addCrystal(about,2.1,[0,0,0]);
+addRing(about,2.8,.09,[0,0,0],[1.2,.2,.7]);
+addRing(about,2.45,.045,[0,0,0],[.3,1.1,.3],darkChrome);
+addSphere(about,.5,[-2,1,.5]);
+addSphere(about,.35,[1.8,-1.7,.8],crystal);
+
+// WORK: long chrome tubes and a giant glass cube
+const work=group("work",3.5);
+mesh(new THREE.BoxGeometry(2.5,2.5,2.5),glass,work,[0,0,0],[.4,.6,.2]);
+mesh(new THREE.BoxGeometry(2.62,2.62,2.62),innerGlow,work,[0,0,0],[.4,.6,.2]);
+addTube(work,6,.22,[-2.2,0,-.8],[0,0,.9]);
+addTube(work,5,.12,[2.1,1.2,.3],[.4,0,-.7]);
+addRing(work,1.7,.1,[0,0,1.6],[1,.2,.5]);
+
+// SKILLS: multiple floating spheres and a central chrome torus
+const skills=group("skills",3.7);
+addSphere(skills,1.25,[0,0,0]);
+addSphere(skills,.55,[-1.9,1.3,.3],crystal);
+addSphere(skills,.42,[1.9,-1.4,.5]);
+addRing(skills,2.0,.13,[0,0,0],[.8,.5,.3]);
+addRing(skills,1.65,.055,[0,0,0],[1.3,.1,.8],darkChrome);
+addTube(skills,4,.12,[0,-2.3,-.5],[0,0,.4]);
+
+// CONTACT: a large futuristic glass capsule
+const contact=group("contact",3.5);
+addSphere(contact,1.5,[0,0,0]);
+addTube(contact,5,.36,[0,0,-.2],[0,0,Math.PI/2]);
+addRing(contact,1.9,.08,[0,0,0],[.5,.8,.2]);
+addCrystal(contact,.65,[1.7,1.6,.5]);
+
+const groups=[hero,about,work,skills,contact];
+const sections=[...document.querySelectorAll("[data-scene]")];
+
+function setupEntrance(object,element,index) {
+  const start={x:object.position.x,y:-12,z:-1,scale:.001,rx:-1.2,ry:1.8,rz:-.8};
+  const end={x:object.position.x,y:0,z:0,scale:1,rx:0,ry:0,rz:0};
+
+  gsap.set(object,start);
+
+  const tl=gsap.timeline({
+    scrollTrigger:{
+      trigger:element,
+      start:"top bottom",
+      end:"bottom top",
+      scrub:1.1,
+      invalidateOnRefresh:true
+    }
   });
-</script>
 
+  // Object rises dramatically into view.
+  tl.to(object,{
+    y:0,z:0,scale:1,
+    rotation:{x:1.2,y:1.5,z:.7},
+    duration:.36,ease:"power2.out"
+  },0);
+
+  // Object grows closer to the viewer and turns.
+  tl.to(object,{
+    scale:1.22,
+    rotation:{x:2.2,y:3.5,z:1.5},
+    duration:.28,ease:"none"
+  },.36);
+
+  // Object settles beside the content.
+  tl.to(object,{
+    scale:1,
+    rotation:{x:0,y:Math.PI*2,z:0},
+    duration:.16,ease:"power1.out"
+  },.64);
+
+  // Object exits upwards as the next section arrives.
+  tl.to(object,{
+    y:12,z:-2,scale:.08,
+    rotation:{x:3.5,y:5,z:3},
+    duration:.36,ease:"power2.in"
+  },.64);
+
+  return tl;
+}
+
+sections.forEach((section,index)=>{
+  setupEntrance(groups[index],section,index);
+});
+
+// Subtle continuous rotation, layered over scroll movement.
+groups.forEach((g,index)=>{
+  gsap.to(g.rotation,{
+    y:"+="+(Math.PI*2),
+    x:"+="+.35,
+    duration:18+index*3,
+    repeat:-1,
+    ease:"none"
+  });
+});
+
+// Pointer-based camera parallax.
+let pointerX=0,pointerY=0;
+let targetX=0,targetY=0;
+
+window.addEventListener("pointermove",event=>{
+  pointerX=(event.clientX/window.innerWidth-.5)*2;
+  pointerY=(event.clientY/window.innerHeight-.5)*2;
+});
+
+const glow=document.querySelector("#glow");
+window.addEventListener("pointermove",event=>{
+  glow.style.left=event.clientX+"px";
+  glow.style.top=event.clientY+"px";
+});
+
+// Fine particle field.
+const particleCount=window.innerWidth<700?180:420;
+const positions=new Float32Array(particleCount*3);
+for(let i=0;i<particleCount;i++){
+  positions[i*3]=(Math.random()-.5)*35;
+  positions[i*3+1]=(Math.random()-.5)*35;
+  positions[i*3+2]=(Math.random()-.5)*20-5;
+}
+const particleGeometry=new THREE.BufferGeometry();
+particleGeometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+const particleMaterial=new THREE.PointsMaterial({
+  color:0xb4dce8,size:.018,transparent:true,opacity:.55
+});
+const particles=new THREE.Points(particleGeometry,particleMaterial);
+scene.add(particles);
+
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const elapsed=clock.getElapsedTime();
+
+  targetX+=(pointerX*.42-targetX)*.035;
+  targetY+=(pointerY*.3-targetY)*.035;
+
+  camera.position.x=targetX;
+  camera.position.y=-targetY;
+  camera.lookAt(0,0,0);
+
+  blueLight.position.x=Math.sin(elapsed*.5)*6;
+  blueLight.position.y=Math.cos(elapsed*.4)*3;
+
+  particles.rotation.y=elapsed*.006;
+  particles.rotation.x=Math.sin(elapsed*.1)*.025;
+
+  renderer.render(scene,camera);
+}
+animate();
+
+// Reveal text when it enters the viewport.
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Resize handling.
+window.addEventListener("resize",()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
+  ScrollTrigger.refresh();
+});
+
+// Refresh after fonts and layout settle.
+window.addEventListener("load",()=>ScrollTrigger.refresh());
+</script>
 </body>
 </html>
